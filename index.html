@@ -1,467 +1,377 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>A.R.S.A</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>A.R.S.A — Audio Resonant Streaming Architecture</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #050816;
+      --surface: rgba(255, 255, 255, 0.03);
+      --border: rgba(255, 255, 255, 0.08);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent-purple: #9333ea;
+      --accent-blue: #2563eb;
+      --glow: linear-gradient(135deg, #9333ea, #2563eb);
+    }
 
-<style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
-*{
-  margin:0;
-  padding:0;
-  box-sizing:border-box;
-}
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      overflow-x: hidden;
+      line-height: 1.5;
+    }
 
-body{
-  font-family:'Poppins',sans-serif;
-  background:#050816;
-  color:white;
-  overflow-x:hidden;
-}
+    /* Subtle Architectural Background Glows */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: 
+        radial-gradient(circle at 15% 15%, rgba(147, 51, 234, 0.15), transparent 30%),
+        radial-gradient(circle at 85% 85%, rgba(37, 99, 235, 0.15), transparent 30%);
+      z-index: -1;
+      pointer-events: none;
+    }
 
-/* BACKGROUND */
+    /* Global Layout Shell */
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
 
-body::before{
-  content:"";
-  position:fixed;
-  inset:0;
-  background:
-    radial-gradient(circle at top left, rgba(168,85,247,.25), transparent 25%),
-    radial-gradient(circle at bottom right, rgba(59,130,246,.25), transparent 25%);
-  z-index:-2;
-}
+    /* Navigation Bar */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      width: 100%;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      background: rgba(5, 8, 22, 0.7);
+      border-bottom: 1px solid var(--border);
+    }
 
-body::after{
-  content:"";
-  position:fixed;
-  inset:0;
-  background-image:
-    linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px);
-  background-size:40px 40px;
-  mask-image:linear-gradient(to bottom,rgba(0,0,0,.7),transparent);
-  z-index:-1;
-}
+    nav .container {
+      height: 80px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
 
-/* NAVBAR */
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
 
-nav{
-  position:sticky;
-  top:0;
-  z-index:999;
-  width:100%;
-  padding:18px 5%;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  backdrop-filter:blur(20px);
-  background:rgba(5,8,22,.45);
-  border-bottom:1px solid rgba(255,255,255,.05);
-}
+    /* CSS-crafted Premium Logo Icon */
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--glow);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.1rem;
+      letter-spacing: -1px;
+      box-shadow: 0 0 20px rgba(147, 51, 234, 0.4);
+    }
 
-.logo-section{
-  display:flex;
-  align-items:center;
-  gap:14px;
-}
+    .brand-name {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
 
-.logo{
-  width:52px;
-  height:52px;
-  border-radius:16px;
-  object-fit:cover;
-  box-shadow:
-    0 0 25px rgba(168,85,247,.45),
-    0 0 40px rgba(59,130,246,.25);
-}
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 24px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: all 0.2s ease-in-out;
+      cursor: pointer;
+    }
 
-.logo-title{
-  font-size:1.2rem;
-  font-weight:700;
-  letter-spacing:1px;
-}
+    .btn-primary {
+      color: #ffffff;
+      background: var(--glow);
+      box-shadow: 0 4px 20px rgba(147, 51, 234, 0.25);
+    }
 
-.download-btn{
-  text-decoration:none;
-  color:white;
-  background:
-    linear-gradient(135deg,#9333ea,#2563eb);
-  padding:14px 28px;
-  border-radius:18px;
-  font-weight:600;
-  transition:.3s;
-  box-shadow:
-    0 10px 35px rgba(147,51,234,.35);
-}
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 24px rgba(147, 51, 234, 0.4);
+    }
 
-.download-btn:hover{
-  transform:translateY(-3px);
-}
+    .btn-secondary {
+      color: var(--text-main);
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
 
-/* HERO */
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
 
-.hero{
-  width:100%;
-  padding:45px 5%;
-}
+    /* Hero Unit */
+    .hero {
+      padding: 80px 0 60px 0;
+    }
 
-.feature-graphic{
-  position:relative;
-  overflow:hidden;
-  border-radius:36px;
-  min-height:500px;
-  background:
-    linear-gradient(135deg,#12071f,#050816);
-  border:1px solid rgba(255,255,255,.06);
-  box-shadow:
-    0 0 60px rgba(0,0,0,.45),
-    inset 0 0 80px rgba(255,255,255,.03);
-}
+    .hero-panel {
+      position: relative;
+      border-radius: 24px;
+      padding: 60px;
+      background: rgba(255, 255, 255, 0.01);
+      border: 1px solid var(--border);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.05);
+      overflow: hidden;
+    }
 
-/* FEATURE GRAPHIC IMAGE */
+    .hero-content {
+      max-width: 600px;
+    }
 
-.feature-graphic img{
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  position:absolute;
-  inset:0;
-  opacity:0.6; /* Slight transparency to keep text highly readable */
-}
+    .badge {
+      display: inline-flex;
+      padding: 6px 14px;
+      border-radius: 99px;
+      background: rgba(147, 51, 234, 0.1);
+      border: 1px solid rgba(147, 51, 234, 0.2);
+      color: #d8b4fe;
+      font-size: 0.85rem;
+      font-weight: 500;
+      margin-bottom: 24px;
+      letter-spacing: 0.5px;
+    }
 
-/* OVERLAY */
+    .hero-title {
+      font-size: 4rem;
+      font-weight: 700;
+      line-height: 1.1;
+      margin-bottom: 20px;
+      letter-spacing: -1px;
+      background: linear-gradient(120deg, #ffffff 40%, #a78bfa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
 
-.overlay{
-  position:absolute;
-  inset:0;
-  background:
-    linear-gradient(
-      90deg,
-      rgba(5,8,22,.95) 0%,
-      rgba(5,8,22,.75) 40%,
-      rgba(5,8,22,.15) 100%
-    );
-  display:flex;
-  align-items:center;
-  padding:60px;
-}
+    .hero-desc {
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-bottom: 40px;
+    }
 
-.hero-content{
-  max-width:550px;
-  z-index:2;
-}
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
 
-.tag{
-  display:inline-flex;
-  align-items:center;
-  gap:10px;
-  padding:10px 18px;
-  border-radius:999px;
-  background:rgba(255,255,255,.06);
-  border:1px solid rgba(255,255,255,.08);
-  color:#d8b4fe;
-  margin-bottom:24px;
-  backdrop-filter:blur(15px);
-}
+    /* Sections Shared Layout */
+    .section {
+      padding: 60px 0;
+    }
 
-.hero-title{
-  font-size:5rem;
-  line-height:1;
-  margin-bottom:20px;
-  background:
-    linear-gradient(90deg,#d8b4fe,#60a5fa);
-  -webkit-background-clip:text;
-  -webkit-text-fill-color:transparent;
-}
+    .section-title {
+      font-size: 1.75rem;
+      font-weight: 600;
+      margin-bottom: 32px;
+      letter-spacing: -0.5px;
+    }
 
-.hero-text{
-  font-size:1.1rem;
-  color:#cbd5e1;
-  line-height:1.7;
-  margin-bottom:35px;
-}
+    /* Feature Architecture Matrix (Replacing Broken Image Slots) */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
 
-.hero-actions{
-  display:flex;
-  gap:18px;
-  flex-wrap:wrap;
-}
+    .feature-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px;
+    }
 
-.secondary-btn{
-  padding:14px 28px;
-  border-radius:18px;
-  background:rgba(255,255,255,.05);
-  border:1px solid rgba(255,255,255,.08);
-  color:#e2e8f0;
-  backdrop-filter:blur(15px);
-}
+    .feature-card h3 {
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
 
-/* SECTION */
+    .feature-card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
 
-.section{
-  padding:50px 5%;
-}
+    /* Installation System */
+    .install-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 24px;
+    }
 
-.section-title{
-  font-size:2rem;
-  margin-bottom:28px;
-}
+    .install-step {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px;
+      position: relative;
+    }
 
-/* SCREENSHOTS */
+    .step-number {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #a78bfa;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-bottom: 16px;
+      display: block;
+    }
 
-.shots{
-  display:flex;
-  gap:22px;
-  overflow-x:auto;
-  padding-bottom:10px;
-}
+    .install-step h3 {
+      font-size: 1.15rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
 
-.shots img{
-  width:280px;
-  border-radius:30px;
-  border:1px solid rgba(255,255,255,.08);
-  box-shadow:
-    0 0 40px rgba(0,0,0,.4);
-}
+    .install-step p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
 
-/* INSTALL */
+    /* Footer Details */
+    footer {
+      padding: 60px 0 40px 0;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
 
-.install-grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-  gap:22px;
-}
-
-.install-card{
-  background:rgba(255,255,255,.04);
-  border:1px solid rgba(255,255,255,.06);
-  border-radius:28px;
-  padding:28px;
-  backdrop-filter:blur(20px);
-}
-
-.install-number{
-  width:45px;
-  height:45px;
-  border-radius:50%;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  background:
-    linear-gradient(135deg,#9333ea,#2563eb);
-  font-weight:700;
-  margin-bottom:18px;
-}
-
-.install-card h3{
-  margin-bottom:10px;
-}
-
-.install-card p{
-  color:#cbd5e1;
-  line-height:1.6;
-}
-
-/* FOOTER */
-
-footer{
-  padding:40px;
-  text-align:center;
-  color:#94a3b8;
-  border-top:1px solid rgba(255,255,255,.05);
-}
-
-/* MOBILE */
-
-@media(max-width:900px){
-
-  .overlay{
-    padding:35px;
-  }
-
-  .hero-title{
-    font-size:3.5rem;
-  }
-
-}
-
-@media(max-width:650px){
-
-  .hero-title{
-    font-size:2.8rem;
-  }
-
-  .overlay{
-    background:
-      linear-gradient(
-        to top,
-        rgba(5,8,22,.96),
-        rgba(5,8,22,.55)
-      );
-    align-items:flex-end;
-  }
-
-}
-
-</style>
+    /* Clean Responsive Breakpoints */
+    @media (max-width: 768px) {
+      .hero-panel {
+        padding: 40px 24px;
+      }
+      .hero-title {
+        font-size: 2.75rem;
+      }
+      .hero-desc {
+        font-size: 1rem;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
-<nav>
-
-  <div class="logo-section">
-
-    <img
-      class="logo"
-      src="https://i.ibb.co/zVhCkbv4/Screenshot-2026-05-24-11-54-03-87-f4b738ca4cb9fe4d79320a1c1356661e.jpg"
-      alt="A.R.S.A Logo"
-    >
-
-    <div class="logo-title">
-      A.R.S.A
+  <nav>
+    <div class="container">
+      <div class="brand">
+        <div class="brand-icon">A</div>
+        <div class="brand-name">A.R.S.A</div>
+      </div>
+      <a class="btn btn-primary" href="https://github.com/AryaVLcom/A.R.S.A-Audio-Resonent-Streaming-Architecture-/releases/download/Release/A.R.S.A.Signed.-1.apk">
+        Download APK
+      </a>
     </div>
+  </nav>
 
-  </div>
-
-  <a
-    class="download-btn"
-    href="https://github.com/AryaVLcom/A.R.S.A-Audio-Resonent-Streaming-Architecture-/releases/download/Release/A.R.S.A.Signed.-1.apk"
-  >
-    Download APK
-  </a>
-
-</nav>
-
-<section class="hero">
-
-  <div class="feature-graphic">
-
-    <img
-      src="https://i.ibb.co/zVhCkbv4/Screenshot-2026-05-24-11-54-03-87-f4b738ca4cb9fe4d79320a1c1356661e.jpg"
-      alt="A.R.S.A Feature Graphic"
-    >
-
-    <div class="overlay">
-
+  <main class="container hero">
+    <div class="hero-panel">
       <div class="hero-content">
-
-        <div class="tag">
-          ✦ Next Generation Music Streaming
-        </div>
-
-        <h1 class="hero-title">
-          A.R.S.A
-        </h1>
-
-        <p class="hero-text">
-          Futuristic music streaming with immersive visuals,
-          intelligent recommendations, and premium liquid-glass design.
+        <span class="badge">✦ NEXT-GEN AUDIO ARCHITECTURE</span>
+        <h1 class="hero-title">A.R.S.A</h1>
+        <p class="hero-desc">
+          Futuristic music streaming engine driven by immersive environments, semantic recommendation topologies, and high-fidelity local rendering.
         </p>
-
         <div class="hero-actions">
-
-          <a
-            class="download-btn"
-            href="https://github.com/AryaVLcom/A.R.S.A-Audio-Resonent-Streaming-Architecture-/releases/download/Release/A.R.S.A.Signed.-1.apk"
-          >
+          <a class="btn btn-primary" href="https://github.com/AryaVLcom/A.R.S.A-Audio-Resonent-Streaming-Architecture-/releases/download/Release/A.R.S.A.Signed.-1.apk">
             Install Now
           </a>
-
-          <div class="secondary-btn">
-            Android APK
-          </div>
-
+          <div class="btn btn-secondary">Android Release Package</div>
         </div>
-
       </div>
-
     </div>
+  </main>
 
-  </div>
-
-</section>
-
-<section class="section">
-
-  <h2 class="section-title">
-    App Preview
-  </h2>
-
-  <div class="shots">
-
-    <img src="https://i.ibb.co/zVhCkbv4/Screenshot-2026-05-24-11-54-03-87-f4b738ca4cb9fe4d79320a1c1356661e.jpg" alt="A.R.S.A Screenshot 1">
-
-  </div>
-
-</section>
-
-<section class="section">
-
-  <h2 class="section-title">
-    How to Install
-  </h2>
-
-  <div class="install-grid">
-
-    <div class="install-card">
-
-      <div class="install-number">1</div>
-
-      <h3>Download APK</h3>
-
-      <p>
-        Press the download button to begin downloading the A.R.S.A APK.
-      </p>
-
+  <section class="container section">
+    <h2 class="section-title">Engine Architecture</h2>
+    <div class="features-grid">
+      <div class="feature-card">
+        <h3>Resonant Visualizer</h3>
+        <p>Real-time, dynamic mathematical processing mapped directly onto a fluid liquid-glass interface framework.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Intelligent Dispatch</h3>
+        <p>Adaptive contextual prediction models aligning acoustics to environments dynamically.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Asynchronous Streaming</h3>
+        <p>Optimized package serialization engineered to preserve sonic fidelity across fluctuating environments.</p>
+      </div>
     </div>
+  </section>
 
-    <div class="install-card">
-
-      <div class="install-number">2</div>
-
-      <h3>Open Downloads</h3>
-
-      <p>
-        Open your notification panel or Downloads folder after completion.
-      </p>
-
+  <section class="container section">
+    <h2 class="section-title">Deployment Pipeline</h2>
+    <div class="install-grid">
+      <div class="install-step">
+        <span class="step-number">Step 01</span>
+        <h3>Pull Package</h3>
+        <p>Initialize the deployment by retrieving the authenticated binary from the release host.</p>
+      </div>
+      <div class="install-step">
+        <span class="step-number">Step 02</span>
+        <h3>Stage Binary</h3>
+        <p>Locate the target installation bundle within your native file staging directory.</p>
+      </div>
+      <div class="install-step">
+        <span class="step-number">Step 03</span>
+        <h3>Provision Access</h3>
+        <p>Enable system authorization configurations for third-party cryptographic signing vectors.</p>
+      </div>
+      <div class="install-step">
+        <span class="step-number">Step 04</span>
+        <h3>Initialize Engine</h3>
+        <p>Execute the installation layer and dive straight into your ambient audio runtime.</p>
+      </div>
     </div>
+  </section>
 
-    <div class="install-card">
-
-      <div class="install-number">3</div>
-
-      <h3>Allow Installation</h3>
-
-      <p>
-        Enable “Install Unknown Apps” if Android requests permission.
-      </p>
-
+  <footer>
+    <div class="container">
+      &copy; 2026 A.R.S.A Music Engine &bull; System Active
     </div>
-
-    <div class="install-card">
-
-      <div class="install-number">4</div>
-
-      <h3>Install & Enjoy</h3>
-
-      <p>
-        Open the APK and start streaming inside your cyberpunk music universe.
-      </p>
-
-    </div>
-
-  </div>
-
-</section>
-
-<footer>
-  © 2026 A.R.S.A Music Engine
-</footer>
+  </footer>
 
 </body>
 </html>
