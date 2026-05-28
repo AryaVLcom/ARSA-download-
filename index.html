@@ -2,23 +2,33 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>A.R.S.A — Audio Resonant Streaming Architecture</title>
-  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Download A.R.S.A, a modern Android music streaming application built with React Native and Expo."
+  />
+
+  <title>A.R.S.A • Public Download</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  >
 
   <style>
     :root {
       --bg: #050816;
-      --surface: rgba(255, 255, 255, 0.03);
-      --border: rgba(255, 255, 255, 0.08);
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
-      --accent-purple: #9333ea;
-      --accent-blue: #2563eb;
-      --glow: linear-gradient(135deg, #9333ea, #2563eb);
+      --card: rgba(255,255,255,0.04);
+      --border: rgba(255,255,255,0.08);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --purple: #8b5cf6;
+      --blue: #2563eb;
+      --gradient: linear-gradient(135deg, #8b5cf6, #2563eb);
+      --shadow: 0 24px 60px rgba(0,0,0,0.35);
     }
 
     * {
@@ -27,49 +37,63 @@
       box-sizing: border-box;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       font-family: 'Poppins', sans-serif;
-      background-color: var(--bg);
-      color: var(--text-main);
+      background:
+        radial-gradient(circle at top left, rgba(139,92,246,0.18), transparent 28%),
+        radial-gradient(circle at bottom right, rgba(37,99,235,0.16), transparent 28%),
+        var(--bg);
+
+      color: var(--text);
       overflow-x: hidden;
-      line-height: 1.5;
+      line-height: 1.6;
     }
 
     body::before {
       content: "";
       position: fixed;
       inset: 0;
-      background: 
-        radial-gradient(circle at 15% 15%, rgba(147, 51, 234, 0.15), transparent 30%),
-        radial-gradient(circle at 85% 85%, rgba(37, 99, 235, 0.15), transparent 30%);
-      z-index: -1;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 64px 64px;
+      opacity: 0.25;
       pointer-events: none;
+      z-index: -1;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
     }
 
     .container {
-      width: 100%;
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 0 24px;
+      width: min(1180px, calc(100% - 32px));
+      margin: auto;
     }
 
-    /* NAVBAR */
-    nav {
+    /* NAV */
+
+    .nav {
       position: sticky;
       top: 0;
       z-index: 100;
-      width: 100%;
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      background: rgba(5, 8, 22, 0.7);
+      backdrop-filter: blur(16px);
+      background: rgba(5,8,22,0.72);
       border-bottom: 1px solid var(--border);
     }
 
-    nav .container {
-      height: 80px;
+    .nav-inner {
+      min-height: 78px;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
     }
 
     .brand {
@@ -78,253 +102,317 @@
       gap: 14px;
     }
 
-    .brand-logo-img {
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
+    .brand img {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.1);
       object-fit: cover;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      box-shadow: 0 0 20px rgba(147, 51, 234, 0.3);
+      box-shadow: 0 0 25px rgba(139,92,246,0.3);
     }
 
-    .brand-name {
-      font-size: 1.25rem;
+    .brand-text strong {
+      display: block;
+      font-size: 1rem;
       font-weight: 700;
-      letter-spacing: 0.5px;
+    }
+
+    .brand-text span {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      font-size: 0.92rem;
+      color: var(--muted);
+      transition: 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: white;
     }
 
     /* BUTTONS */
+
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 12px 24px;
-      border-radius: 12px;
+      padding: 13px 22px;
+      border-radius: 999px;
       font-weight: 600;
-      font-size: 0.95rem;
-      text-decoration: none;
-      transition: all 0.2s ease-in-out;
+      transition: 0.2s ease;
       cursor: pointer;
     }
 
-    .btn-primary {
-      color: #ffffff;
-      background: var(--glow);
-      box-shadow: 0 4px 20px rgba(147, 51, 234, 0.25);
+    .btn:hover {
+      transform: translateY(-2px);
     }
 
-    .btn-primary:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 6px 24px rgba(147, 51, 234, 0.4);
+    .btn-primary {
+      background: var(--gradient);
+      color: white;
+      box-shadow: 0 12px 30px rgba(139,92,246,0.28);
     }
 
     .btn-secondary {
-      color: var(--text-main);
-      background: var(--surface);
       border: 1px solid var(--border);
-    }
-
-    .btn-secondary:hover {
-      background: rgba(255, 255, 255, 0.08);
-      border-color: rgba(255, 255, 255, 0.2);
+      background: rgba(255,255,255,0.03);
+      color: white;
     }
 
     /* HERO */
+
     .hero {
-      padding: 80px 0 40px 0;
+      padding: 42px 0;
     }
 
-    .hero-panel {
+    .hero-card {
       position: relative;
-      border-radius: 24px;
-      padding: 60px;
-      background: rgba(255, 255, 255, 0.01);
-      border: 1px solid var(--border);
-      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.05);
       overflow: hidden;
+      border-radius: 28px;
+      border: 1px solid var(--border);
+      background:
+        linear-gradient(
+          180deg,
+          rgba(255,255,255,0.04),
+          rgba(255,255,255,0.015)
+        );
+
+      box-shadow: var(--shadow);
     }
 
-    .hero-bg-graphic {
+    .hero-bg {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
-      z-index: 1;
-      opacity: 0.25;
+      opacity: 0.18;
       pointer-events: none;
     }
 
     .hero-content {
       position: relative;
-      max-width: 600px;
       z-index: 2;
+      padding: 64px;
+      max-width: 760px;
     }
 
     .badge {
       display: inline-flex;
-      padding: 6px 14px;
-      border-radius: 99px;
-      background: rgba(147, 51, 234, 0.1);
-      border: 1px solid rgba(147, 51, 234, 0.2);
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: rgba(139,92,246,0.1);
+      border: 1px solid rgba(139,92,246,0.22);
       color: #d8b4fe;
       font-size: 0.85rem;
-      font-weight: 500;
-      margin-bottom: 24px;
-      letter-spacing: 0.5px;
+      font-weight: 600;
+      margin-bottom: 22px;
     }
 
-    .hero-title {
-      font-size: 4rem;
-      font-weight: 700;
-      line-height: 1.1;
-      margin-bottom: 20px;
-      letter-spacing: -1px;
-      background: linear-gradient(120deg, #ffffff 40%, #a78bfa);
+    h1 {
+      font-size: clamp(3rem, 8vw, 5rem);
+      line-height: 0.95;
+      letter-spacing: -0.05em;
+      margin-bottom: 18px;
+
+      background:
+        linear-gradient(
+          120deg,
+          #ffffff 20%,
+          #c4b5fd 60%,
+          #7dd3fc 100%
+        );
+
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
-    .hero-desc {
-      font-size: 1.15rem;
-      color: var(--text-muted);
-      line-height: 1.6;
-      margin-bottom: 40px;
+    .lead {
+      font-size: 1.08rem;
+      color: var(--muted);
+      max-width: 62ch;
+      margin-bottom: 30px;
     }
 
     .hero-actions {
       display: flex;
-      gap: 16px;
+      gap: 14px;
       flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .release-note {
+      display: inline-flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+      padding: 14px 18px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.03);
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .release-note code {
+      background: rgba(255,255,255,0.04);
+      padding: 4px 8px;
+      border-radius: 8px;
+      color: #ddd6fe;
     }
 
     /* SECTIONS */
+
     .section {
-      padding: 40px 0;
+      padding: 28px 0;
     }
 
     .section-title {
-      font-size: 1.75rem;
-      font-weight: 600;
-      margin-bottom: 32px;
-      letter-spacing: -0.5px;
+      font-size: 1.8rem;
+      margin-bottom: 8px;
     }
 
-    /* SCREENSHOTS GALLERY */
-    .shots-container {
-      display: flex;
-      gap: 24px;
-      overflow-x: auto;
-      padding-bottom: 16px;
-      scrollbar-width: thin;
-      scrollbar-color: var(--border) transparent;
+    .section-subtitle {
+      color: var(--muted);
+      margin-bottom: 24px;
     }
 
-    .shots-container::-webkit-scrollbar {
-      height: 6px;
-    }
+    /* PREVIEW */
 
-    .shots-container::-webkit-scrollbar-thumb {
-      background-color: var(--border);
-      border-radius: 3px;
-    }
-
-    .screenshot-wrapper {
-      flex: 0 0 auto;
-      width: 280px;
-      border-radius: 20px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.01);
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
-    }
-
-    .screenshot-wrapper img {
-      width: 100%;
-      height: auto;
-      display: block;
-      object-fit: cover;
-    }
-
-    /* ENGINE CARD MATRIX */
-    .features-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 24px;
-    }
-
-    .feature-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 32px;
-    }
-
-    .feature-card h3 {
-      font-size: 1.2rem;
-      font-weight: 600;
-      margin-bottom: 12px;
-    }
-
-    .feature-card p {
-      color: var(--text-muted);
-      font-size: 0.95rem;
-      line-height: 1.6;
-    }
-
-    /* INSTALLATION WORKFLOW */
-    .install-grid {
+    .shots {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 24px;
+      gap: 20px;
     }
 
-    .install-step {
-      background: var(--surface);
+    .shot {
+      overflow: hidden;
+      border-radius: 22px;
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 32px;
+      background: var(--card);
+      box-shadow: var(--shadow);
+      min-height: 260px;
     }
 
-    .step-number {
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: #a78bfa;
-      text-transform: uppercase;
-      letter-spacing: 1.5px;
-      margin-bottom: 16px;
+    .shot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
       display: block;
     }
 
-    .install-step h3 {
-      font-size: 1.15rem;
-      font-weight: 600;
-      margin-bottom: 12px;
+    /* CARDS */
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
     }
 
-    .install-step p {
-      color: var(--text-muted);
-      font-size: 0.9rem;
-      line-height: 1.6;
+    .card {
+      padding: 26px;
+      border-radius: 22px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      box-shadow: 0 18px 40px rgba(0,0,0,0.2);
     }
+
+    .card h3 {
+      margin-bottom: 12px;
+      font-size: 1.08rem;
+    }
+
+    .card p,
+    .card li {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .features {
+      list-style: none;
+      margin-top: 16px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .features li {
+      display: flex;
+      gap: 10px;
+    }
+
+    .check {
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      background: rgba(139,92,246,0.12);
+      border: 1px solid rgba(139,92,246,0.22);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      color: #ddd6fe;
+      font-size: 0.75rem;
+      margin-top: 2px;
+    }
+
+    /* INSTALL */
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+    }
+
+    .step {
+      padding: 24px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background: var(--card);
+    }
+
+    .step h3 {
+      margin-bottom: 10px;
+    }
+
+    .step p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* FOOTER */
 
     footer {
-      padding: 60px 0 40px 0;
+      margin-top: 30px;
+      padding: 40px 0;
       border-top: 1px solid var(--border);
       text-align: center;
-      color: var(--text-muted);
-      font-size: 0.9rem;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    footer a {
+      color: white;
     }
 
     @media (max-width: 768px) {
-      .hero-panel {
+      .hero-content {
         padding: 40px 24px;
       }
-      .hero-title {
-        font-size: 2.75rem;
+
+      .hero-actions {
+        flex-direction: column;
       }
-      .hero-desc {
-        font-size: 1rem;
+
+      .btn {
+        width: 100%;
       }
     }
   </style>
@@ -332,113 +420,380 @@
 
 <body>
 
-  <nav>
-    <div class="container">
+  <!-- NAV -->
+
+  <header class="nav">
+    <div class="container nav-inner">
+
       <div class="brand">
-        <img 
-          class="brand-logo-img" 
-          src="https://app.aryavl.com/assets/assets/images/arsa-logo.6b8664469176a1cbc68b69165e007f8d.png" 
+        <img
+          src="https://app.aryavl.com/assets/assets/images/arsa-logo.6b8664469176a1cbc68b69165e007f8d.png"
           alt="A.R.S.A Logo"
         >
-        <div class="brand-name">A.R.S.A</div>
-      </div>
-      <a class="btn btn-primary" href="https://github.com/AryaVLcom/A.R.S.A-Audio-Resonent-Streaming-Architecture-/releases/download/Release/A.R.S.A.Signed.-1.apk">
-        Download APK
-      </a>
-    </div>
-  </nav>
 
-  <main class="container hero">
-    <div class="hero-panel">
-      
-      <img 
-        class="hero-bg-graphic" 
-        src="https://i.ibb.co/vy5z50k/file-00000000d6b0720882288e9e1b6929d6.png" 
-        alt="A.R.S.A Feature Graphic Background"
-      >
-
-      <div class="hero-content">
-        <span class="badge">✦ NEXT-GEN AUDIO ARCHITECTURE</span>
-        <h1 class="hero-title">A.R.S.A</h1>
-        <p class="hero-desc">
-          Music the way it should be.
-        </p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="https://github.com/AryaVLcom/A.R.S.A-Audio-Resonent-Streaming-Architecture-/releases/download/Release/A.R.S.A.Signed.-1.apk">
-            Install Now
-          </a>
-          <div class="btn btn-secondary">Android Release Package</div>
+        <div class="brand-text">
+          <strong>A.R.S.A</strong>
+          <span>Audio Resonant Streaming Architecture</span>
         </div>
       </div>
+
+      <nav class="nav-links">
+
+        <a href="#preview">Preview</a>
+        <a href="#features">Features</a>
+        <a href="#install">Install</a>
+        <a href="#privacy">Privacy</a>
+
+        <a
+          class="btn btn-primary"
+          href="https://github.com/AryaVLcom/A.R.S.A-Audio-Resonent-Streaming-Architecture-/releases/download/Release/A.R.S.A.V2.apk"
+        >
+          Download APK
+        </a>
+
+      </nav>
     </div>
+  </header>
+
+  <!-- HERO -->
+
+  <main>
+
+    <section class="hero">
+      <div class="container">
+
+        <div class="hero-card">
+
+          <img
+            class="hero-bg"
+            src="https://i.ibb.co/vy5z50k/file-00000000d6b0720882288e9e1b6929d6.png"
+            alt=""
+          >
+
+          <div class="hero-content">
+
+            <div class="badge">
+              Modern Android Music Streaming
+            </div>
+
+            <h1>A.R.S.A</h1>
+
+            <p class="lead">
+              A.R.S.A is a modern Android music streaming application built
+              with React Native and Expo. Designed around smooth playback,
+              liquid-glass inspired visuals, and a clean listening experience.
+            </p>
+
+            <div class="hero-actions">
+
+              <a
+                class="btn btn-primary"
+                href="https://github.com/AryaVLcom/A.R.S.A-Audio-Resonent-Streaming-Architecture-/releases/download/Release/A.R.S.A.V2.apk"
+              >
+                Download APK
+              </a>
+
+              <a
+                class="btn btn-secondary"
+                href="https://app.aryavl.com"
+              >
+                Live Preview
+              </a>
+
+            </div>
+
+            <div class="release-note">
+              Current Release:
+              <code>A.R.S.A.V2.apk</code>
+
+              <span>•</span>
+
+              <a href="https://aryavl.com/privacy-policy">
+                Privacy Policy
+              </a>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PREVIEW -->
+
+    <section class="section" id="preview">
+      <div class="container">
+
+        <h2 class="section-title">Preview</h2>
+
+        <p class="section-subtitle">
+          Live web preview available at
+          <a href="https://app.aryavl.com">
+            app.aryavl.com
+          </a>.
+          Real screenshots beat fake marketing renders every time.
+        </p>
+
+        <div class="shots">
+
+          <div class="shot">
+            <img
+              src="https://i.ibb.co/zVhCkbv4/Screenshot-2026-05-24-11-54-03-87-f4b738ca4cb9fe4d79320a1c1356661e.jpg"
+              alt="A.R.S.A Screenshot"
+            >
+          </div>
+
+          <div class="shot">
+            <img
+              src="https://app.aryavl.com/favicon.png"
+              alt="A.R.S.A Preview"
+            >
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+
+    <section class="section" id="features">
+      <div class="container">
+
+        <h2 class="section-title">Features</h2>
+
+        <p class="section-subtitle">
+          Based on the actual source code instead of random buzzwords
+          generated by a caffeinated marketing intern.
+        </p>
+
+        <div class="grid">
+
+          <div class="card">
+
+            <h3>Music Playback</h3>
+
+            <p>
+              Built around responsive audio playback systems using
+              React Native Track Player and Expo AV.
+            </p>
+
+            <ul class="features">
+
+              <li>
+                <span class="check">✓</span>
+                <span>Background playback support</span>
+              </li>
+
+              <li>
+                <span class="check">✓</span>
+                <span>Streaming-focused architecture</span>
+              </li>
+
+              <li>
+                <span class="check">✓</span>
+                <span>Queue and playback management</span>
+              </li>
+
+            </ul>
+          </div>
+
+          <div class="card">
+
+            <h3>Modern Interface</h3>
+
+            <p>
+              Animated liquid-glass inspired visuals with blur effects,
+              gradients, and responsive layouts.
+            </p>
+
+            <ul class="features">
+
+              <li>
+                <span class="check">✓</span>
+                <span>Smooth animated UI</span>
+              </li>
+
+              <li>
+                <span class="check">✓</span>
+                <span>Mobile-first responsive design</span>
+              </li>
+
+              <li>
+                <span class="check">✓</span>
+                <span>Modern visual styling</span>
+              </li>
+
+            </ul>
+          </div>
+
+          <div class="card">
+
+            <h3>Built With</h3>
+
+            <p>
+              Developed using modern cross-platform technologies and
+              scalable Expo architecture.
+            </p>
+
+            <ul class="features">
+
+              <li>
+                <span class="check">✓</span>
+                <span>React Native + Expo</span>
+              </li>
+
+              <li>
+                <span class="check">✓</span>
+                <span>Android APK distribution</span>
+              </li>
+
+              <li>
+                <span class="check">✓</span>
+                <span>GitHub Releases integration</span>
+              </li>
+
+            </ul>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- INSTALL -->
+
+    <section class="section" id="install">
+      <div class="container">
+
+        <h2 class="section-title">How to Install</h2>
+
+        <p class="section-subtitle">
+          Android still makes sideloading feel like hacking the Pentagon.
+          But here we are.
+        </p>
+
+        <div class="steps">
+
+          <div class="step">
+            <h3>1. Download APK</h3>
+            <p>
+              Tap the download button and save the APK to your device.
+            </p>
+          </div>
+
+          <div class="step">
+            <h3>2. Open File</h3>
+            <p>
+              Open the downloaded APK from your browser downloads
+              or file manager.
+            </p>
+          </div>
+
+          <div class="step">
+            <h3>3. Allow Installation</h3>
+            <p>
+              Android may ask permission to install apps from
+              your browser or files app.
+            </p>
+          </div>
+
+          <div class="step">
+            <h3>4. Launch App</h3>
+            <p>
+              Install the app and open A.R.S.A once setup finishes.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- PRIVACY -->
+
+    <section class="section" id="privacy">
+      <div class="container">
+
+        <h2 class="section-title">Privacy & Links</h2>
+
+        <div class="grid">
+
+          <div class="card">
+
+            <h3>Privacy Policy</h3>
+
+            <p>
+              Read the official privacy policy for A.R.S.A.
+            </p>
+
+            <br>
+
+            <a
+              class="btn btn-secondary"
+              href="https://aryavl.com/privacy-policy"
+            >
+              Open Privacy Policy
+            </a>
+
+          </div>
+
+          <div class="card">
+
+            <h3>GitHub Releases</h3>
+
+            <p>
+              Public APK releases and project distribution.
+            </p>
+
+            <br>
+
+            <a
+              class="btn btn-secondary"
+              href="https://github.com/AryaVLcom/A.R.S.A-Audio-Resonent-Streaming-Architecture-/releases"
+            >
+              View Releases
+            </a>
+
+          </div>
+
+          <div class="card">
+
+            <h3>Live Preview</h3>
+
+            <p>
+              Web preview build hosted on your public domain.
+            </p>
+
+            <br>
+
+            <a
+              class="btn btn-secondary"
+              href="https://app.aryavl.com"
+            >
+              Open Preview
+            </a>
+
+          </div>
+
+        </div>
+      </div>
+    </section>
+
   </main>
 
-  <section class="container section">
-    <h2 class="section-title">App Preview</h2>
-    <div class="shots-container">
-      
-      <div class="screenshot-wrapper">
-        <img src="https://i.ibb.co/zVhCkbv4/Screenshot-2026-05-24-11-54-03-87-f4b738ca4cb9fe4d79320a1c1356661e.jpg" alt="A.R.S.A User Interface — Default View">
-      </div>
-
-      <div class="screenshot-wrapper" style="display: flex; align-items: center; justify-content: center; min-height: 500px; background: var(--surface);">
-        <span style="color: var(--text-muted); font-size: 0.9rem;">Preview Slot 02</span>
-      </div>
-
-      <div class="screenshot-wrapper" style="display: flex; align-items: center; justify-content: center; min-height: 500px; background: var(--surface);">
-        <span style="color: var(--text-muted); font-size: 0.9rem;">Preview Slot 03</span>
-      </div>
-
-    </div>
-  </section>
-
-  <section class="container section">
-    <h2 class="section-title">Engine Architecture</h2>
-    <div class="features-grid">
-      <div class="feature-card">
-        <h3>Resonant Visualizer</h3>
-        <p>Real-time, dynamic mathematical processing mapped directly onto a fluid liquid-glass interface framework.</p>
-      </div>
-      <div class="feature-card">
-        <h3>Intelligent Dispatch</h3>
-        <p>Adaptive contextual prediction models aligning acoustics to environments dynamically.</p>
-      </div>
-      <div class="feature-card">
-        <h3>Asynchronous Streaming</h3>
-        <p>Optimized package serialization engineered to preserve sonic fidelity across fluctuating environments.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="container section">
-    <h2 class="section-title">How to Install</h2>
-    <div class="install-grid">
-      <div class="install-step">
-        <span class="step-number">Step 01</span>
-        <h3>Download App</h3>
-        <p>Tap the download button at the top of the screen to download the installer file (.apk) directly to your phone.</p>
-      </div>
-      <div class="install-step">
-        <span class="step-number">Step 02</span>
-        <h3>Open the File</h3>
-        <p>Once the download is done, pull down your notification screen and tap the completed file, or open your Files app's download folder.</p>
-      </div>
-      <div class="install-step">
-        <span class="step-number">Step 03</span>
-        <h3>Allow Settings</h3>
-        <p>If a security popup asks for permission, tap 'Settings' and switch on 'Allow from this source' so the system lets it install.</p>
-      </div>
-      <div class="install-step">
-        <span class="step-number">Step 04</span>
-        <h3>Launch Engine</h3>
-        <p>Hit 'Install' on the prompt window, let the bar fill up, and tap 'Open' to enter your new music streaming space.</p>
-      </div>
-    </div>
-  </section>
+  <!-- FOOTER -->
 
   <footer>
     <div class="container">
-      &copy; 2026 A.R.S.A Music Engine &bull; System Active
+
+      <p>
+        <strong>A.R.S.A</strong>
+        • Audio Resonant Streaming Architecture
+      </p>
+
+      <br>
+
+      <p>
+        Built with React Native, Expo, and questionable sleep schedules.
+      </p>
+
     </div>
   </footer>
 
