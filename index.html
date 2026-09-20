@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ARSA — download</title>
+<meta name="description" content="Download ARSA — a free, ad-free music player with a liquid glass interface, built-in equalizer, and synced lyrics. Universal APK, direct from GitHub Releases.">
+
+<!-- keep this out of search results -->
+<meta name="robots" content="noindex, nofollow">
+
+<!-- link previews (Discord/WhatsApp/Telegram/etc.) -->
+<meta property="og:title" content="ARSA — download">
+<meta property="og:description" content="Free, ad-free music player with a liquid glass interface, built-in equalizer, and synced lyrics.">
+<meta property="og:image" content="https://app.aryavl.com/assets/assets/images/arsa-logo.6b8664469176a1cbc68b69165e007f8d.png">
+<meta name="twitter:card" content="summary">
+
+<link rel="icon" href="https://app.aryavl.com/assets/assets/images/arsa-logo.6b8664469176a1cbc68b69165e007f8d.png">
+<link rel="apple-touch-icon" href="https://app.aryavl.com/assets/assets/images/arsa-logo.6b8664469176a1cbc68b69165e007f8d.png">
+
+<script>document.documentElement.classList.add('js');</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Work+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<style>
+  :root{
+    --bg:#131010;
+    --paper:#f6f0e2;
+    --paper-dim:#b6ac97;
+    --yellow:#f6c945;
+    --red:#d1495b;
+    --ink:#0d0b0b;
+    box-sizing:border-box;
+    padding-top:env(safe-area-inset-top,0px);
+    padding-bottom:env(safe-area-inset-bottom,0px);
+  }
+  *,*::before,*::after{ box-sizing:inherit; }
+  html{ scroll-padding-top:env(safe-area-inset-top,0px); scroll-behavior:smooth; }
+  html,body{ height:100%; }
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--paper);
+    font-family:'Work Sans', sans-serif;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+    opacity:0;
+    animation:pageIn .7s ease forwards;
+  }
+  @keyframes pageIn{ to{ opacity:1; } }
+  @media (prefers-reduced-motion: reduce){ body{ animation:none; opacity:1; } }
+
+  ::selection{ background:var(--yellow); color:var(--ink); }
+  a{ color:inherit; }
+  :focus-visible{ outline:2px solid var(--yellow); outline-offset:3px; }
+
+  .wrap{ max-width:1040px; margin:0 auto; padding:0 26px; }
+
+  .perf{
+    height:14px;
+    background-image:radial-gradient(circle, rgba(246,240,226,0.28) 1.6px, transparent 1.7px);
+    background-size:16px 16px;
+    background-position:8px center;
+  }
+
+  /* ---------- SCROLL PROGRESS (tape play position) ---------- */
+  .playbar{
+    position:fixed; top:env(safe-area-inset-top,0px); left:0;
+    height:3px; width:0%; z-index:80;
+    background:linear-gradient(90deg, var(--yellow), var(--red));
+    transition:width .08s linear;
+  }
+  @media (prefers-reduced-motion: reduce){ .playbar{ transition:none; } }
+
+  /* ---------- QUICK ACTIONS (QR + copy link) ---------- */
+  .quick-actions{ display:flex; align-items:center; gap:14px; margin:4px 0 18px; }
+  .qr-wrap{
+    width:60px; height:60px; flex:none;
+    background:var(--paper); border:2px solid var(--ink); padding:4px;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .qr-wrap svg{ width:100%; height:100%; display:block; }
+  .qa-text{ display:flex; flex-direction:column; gap:6px; }
+  .qa-text span{ font-size:0.78rem; color:var(--paper-dim); }
+  .copy-link{
+    background:none; border:none; padding:0; margin:0; cursor:pointer;
+    font:inherit; font-size:0.85rem; color:var(--paper-dim); text-align:left;
+    border-bottom:1px solid var(--paper-dim);
+    transition:color .15s ease, border-color .15s ease;
+    width:max-content;
+  }
+  .copy-link:hover{ color:var(--paper); border-color:var(--paper); }
+  .copy-link.copied{ color:var(--yellow); border-color:var(--yellow); }
+
+  .meta-live{ color:var(--paper-dim); font-style:italic; }
+
+  /* ---------- SCROLL REVEAL (progressive enhancement — visible by default) ---------- */
+  .reveal{ opacity:1; transform:none; }
+  .js .reveal{ opacity:0; transform:translateY(22px); transition:opacity .7s ease, transform .7s ease; }
+  .js .reveal.in{ opacity:1; transform:none; }
+  @media (prefers-reduced-motion: reduce){ .js .reveal{ opacity:1; transform:none; transition:none; } }
+
+  header.top{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:22px 0 18px;
+  }
+  .wordmark{ display:flex; align-items:center; gap:10px; }
+  .wordmark img{ width:28px; height:28px; object-fit:contain; flex:none; }
+  .wordmark span{
+    font-family:'Bebas Neue', sans-serif;
+    font-size:1.65rem; letter-spacing:0.04em;
+  }
+  .top nav{ display:flex; gap:24px; }
+  .top nav a{
+    text-decoration:none; color:var(--paper-dim); font-size:0.9rem; font-weight:500;
+    border-bottom:1px solid transparent; padding-bottom:2px;
+    transition:color .15s ease, border-color .15s ease;
+  }
+  .top nav a:hover{ color:var(--paper); border-color:var(--paper-dim); }
+
+  /* ---------- TICKER ---------- */
+  .ticker{
+    overflow:hidden; white-space:nowrap;
+    border-top:2px solid rgba(246,240,226,0.14);
+    border-bottom:2px solid rgba(246,240,226,0.14);
+    background:var(--ink);
+  }
+  .ticker-track{ display:inline-flex; width:max-content; animation:tickerMove 24s linear infinite; }
+  .ticker-track span{
+    display:inline-flex; align-items:center; padding:9px 22px;
+    font-family:'Bebas Neue', sans-serif; font-size:0.9rem; letter-spacing:0.08em;
+    color:var(--yellow); flex:none;
+  }
+  .ticker-track span::after{ content:'●'; margin-left:22px; font-size:0.5rem; color:var(--paper-dim); }
+  .ticker-track span:nth-child(3n+2){ color:var(--red); }
+  @keyframes tickerMove{ from{ transform:translateX(0); } to{ transform:translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce){ .ticker-track{ animation:none; } }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    display:grid;
+    grid-template-columns:1.15fr 0.85fr;
+    gap:36px;
+    align-items:center;
+    padding:38px 0 54px;
+    border-bottom:2px solid rgba(246,240,226,0.14);
+  }
+  @media (max-width:860px){
+    .hero{ grid-template-columns:1fr; padding:22px 0 36px; }
+    .hero .art{ order:-1; }
+  }
+
+  .kicker{
+    font-style:italic; color:var(--paper-dim); font-size:0.92rem; font-weight:400;
+    margin:0 0 14px;
+  }
+  h1{
+    font-family:'Bebas Neue', sans-serif;
+    font-weight:400;
+    font-size:clamp(2.6rem, 6vw, 4.1rem);
+    line-height:0.98;
+    letter-spacing:0.005em;
+    margin:0 0 20px;
+    max-width:13ch;
+    color:var(--paper);
+  }
+  .lede{
+    font-size:1.03rem; line-height:1.65; color:var(--paper-dim);
+    max-width:46ch; margin:0 0 22px;
+  }
+
+  .badges{ display:flex; gap:10px; flex-wrap:wrap; margin:0 0 26px; }
+  .badge{
+    display:inline-flex; align-items:center; gap:6px;
+    font-size:0.78rem; font-weight:600; letter-spacing:0.03em;
+    padding:6px 11px; border:1.5px solid rgba(246,240,226,0.3); color:var(--paper-dim);
+    transition:border-color .15s ease, color .15s ease;
+  }
+  .badge:hover{ border-color:var(--yellow); color:var(--paper); }
+  .badge i{ width:6px; height:6px; border-radius:50%; background:var(--yellow); flex:none; }
+
+  .cta-row{ display:flex; align-items:center; gap:18px; flex-wrap:wrap; margin-bottom:14px; }
+  .btn-download{
+    position:relative; overflow:hidden;
+    display:inline-flex; align-items:center; gap:10px;
+    background:var(--yellow); color:var(--ink);
+    font-family:'Work Sans', sans-serif; font-weight:700; font-size:0.98rem;
+    padding:14px 22px; text-decoration:none;
+    border:2px solid var(--ink);
+    box-shadow:6px 6px 0 rgba(246,240,226,0.85);
+    transition:transform .12s ease, box-shadow .12s ease;
+  }
+  .btn-download:hover{ transform:translate(-2px,-2px); box-shadow:8px 8px 0 rgba(246,240,226,0.85); }
+  .btn-download:active{ transform:translate(0,0); box-shadow:3px 3px 0 rgba(246,240,226,0.85); }
+  .btn-download svg{ width:17px; height:17px; flex:none; position:relative; z-index:1; }
+  .btn-download span{ position:relative; z-index:1; }
+  .btn-download::before{
+    content:''; position:absolute; inset:0; left:-120%;
+    background:linear-gradient(100deg, transparent, rgba(255,255,255,0.55), transparent);
+    transition:left .55s ease;
+  }
+  .btn-download:hover::before{ left:120%; }
+  @media (prefers-reduced-motion: reduce){ .btn-download::before{ display:none; } }
+
+  .fine{ font-size:0.83rem; color:var(--paper-dim); margin:0; }
+  .fine a{ color:var(--paper); border-bottom:1px solid var(--paper-dim); text-decoration:none; }
+  .fine a:hover{ border-color:var(--paper); }
+
+  /* ---------- CASSETTE ART ---------- */
+  .art{ display:flex; justify-content:center; padding:10px 0; position:relative; perspective:700px; }
+  .cassette{ width:100%; max-width:300px; transform-style:preserve-3d; transition:transform .25s ease; will-change:transform; }
+  .reel{ transform-origin:center; animation:spin 6s linear infinite; }
+  @media (prefers-reduced-motion: reduce){ .reel{ animation:none; } }
+  @keyframes spin{ to{ transform:rotate(360deg); } }
+  .sticker{
+    position:absolute; top:0; right:14%;
+    width:46px; height:46px; object-fit:contain;
+    background:var(--paper); border:2px solid var(--ink); border-radius:50%;
+    padding:6px; transform:rotate(8deg);
+    box-shadow:3px 3px 0 rgba(0,0,0,0.5);
+    animation:stickerIn .5s ease .3s backwards;
+  }
+  @keyframes stickerIn{ from{ opacity:0; transform:rotate(-30deg) scale(0.5); } to{ opacity:1; transform:rotate(8deg) scale(1); } }
+  @media (prefers-reduced-motion: reduce){ .sticker{ animation:none; } }
+
+  .rec{
+    display:inline-flex; align-items:center; gap:7px;
+    font-family:'Bebas Neue', sans-serif; font-size:0.82rem; letter-spacing:0.05em;
+    color:var(--paper-dim); background:var(--ink); border:1.5px solid rgba(246,240,226,0.25);
+    padding:5px 10px; margin-top:10px;
+  }
+  .rec .dot{ width:7px; height:7px; border-radius:50%; background:var(--red); animation:pulse 1.4s ease-in-out infinite; flex:none; }
+  @keyframes pulse{ 0%,100%{ opacity:1; } 50%{ opacity:0.25; } }
+  @media (prefers-reduced-motion: reduce){ .rec .dot{ animation:none; } }
+
+  /* ---------- TAPE COUNTER DIVIDER ---------- */
+  .counter{ display:flex; align-items:baseline; gap:10px; padding:34px 0 22px; }
+  .counter .time{ font-family:'Bebas Neue', sans-serif; font-size:1rem; letter-spacing:0.06em; color:var(--yellow); flex:none; }
+  .counter .rule{ flex:1; height:2px; background:rgba(246,240,226,0.14); position:relative; overflow:hidden; }
+  .counter .rule::after{
+    content:''; position:absolute; top:0; left:-30%; width:30%; height:100%;
+    background:linear-gradient(90deg, transparent, var(--yellow), transparent);
+    opacity:0.7;
+  }
+  .js .reveal.in .counter .rule::after{ animation:sweep 1.4s ease .1s 1; }
+  @keyframes sweep{ from{ left:-30%; } to{ left:100%; } }
+  .counter h2{ font-family:'Bebas Neue', sans-serif; font-weight:400; font-size:1.5rem; letter-spacing:0.01em; margin:0; flex:none; }
+  .side-label{ font-style:italic; color:var(--paper-dim); font-size:0.88rem; margin:0 0 6px; }
+
+  /* ---------- SPECS ---------- */
+  section.specs{ padding-bottom:12px; }
+  .spec-list{ list-style:none; margin:0; padding:0; }
+  .spec-row{
+    display:grid; grid-template-columns:120px 1fr; gap:20px; padding:13px 8px 13px 0;
+    border-left:2px solid transparent;
+    transition:border-color .18s ease, background .18s ease, padding-left .18s ease;
+  }
+  .spec-row:hover{ border-left-color:var(--yellow); background:rgba(246,240,226,0.035); padding-left:10px; }
+  @media (max-width:600px){ .spec-row{ grid-template-columns:1fr; gap:3px; } }
+  .spec-key{ font-style:italic; font-size:0.9rem; color:var(--red); }
+  .spec-val{ font-size:0.95rem; color:var(--paper-dim); line-height:1.55; }
+  .spec-val b{ color:var(--paper); font-weight:600; }
+
+  /* ---------- INSTALL ---------- */
+  section.install{ padding-bottom:8px; }
+  .step{
+    display:grid; grid-template-columns:56px 1fr; gap:16px; padding:13px 8px 13px 0; max-width:540px;
+    border-left:2px solid transparent;
+    transition:border-color .18s ease, background .18s ease, padding-left .18s ease;
+  }
+  .step:hover{ border-left-color:var(--red); background:rgba(246,240,226,0.035); padding-left:10px; }
+  .step .t{ font-family:'Bebas Neue', sans-serif; font-size:1.05rem; color:var(--yellow); letter-spacing:0.03em; }
+  .step p{ margin:0; font-size:0.95rem; line-height:1.55; color:var(--paper-dim); }
+  .step p b{ color:var(--paper); font-weight:600; }
+
+  /* ---------- ABOUT ---------- */
+  section.about{ padding-bottom:8px; }
+  .about-row{ display:grid; grid-template-columns:64px 1fr; gap:18px; align-items:start; max-width:600px; }
+  .about-row img{ width:64px; height:64px; object-fit:contain; background:var(--paper); border:2px solid var(--ink); padding:8px; }
+  .about-row p{ margin:0; font-size:0.97rem; line-height:1.65; color:var(--paper-dim); }
+  .about-row p b{ color:var(--paper); }
+  .about-row p a{ color:var(--paper); border-bottom:1px solid var(--paper-dim); text-decoration:none; }
+  .about-row p a:hover{ border-color:var(--paper); }
+
+  /* ---------- FAQ ---------- */
+  section.faq{ padding-bottom:50px; }
+  .qa{
+    padding:16px 8px 16px 0; border-top:1px solid rgba(246,240,226,0.12); max-width:620px;
+    transition:background .18s ease, padding-left .18s ease;
+  }
+  .qa:last-child{ border-bottom:1px solid rgba(246,240,226,0.12); }
+  .qa:hover{ background:rgba(246,240,226,0.035); padding-left:10px; }
+  .qa h3{ font-family:'Work Sans', sans-serif; font-weight:600; font-size:0.98rem; margin:0 0 6px; color:var(--paper); }
+  .qa p{ margin:0; font-size:0.93rem; line-height:1.6; color:var(--paper-dim); }
+  .qa p a{ color:var(--paper); border-bottom:1px solid var(--paper-dim); text-decoration:none; }
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    border-top:2px solid rgba(246,240,226,0.14);
+    padding:22px 0 calc(26px + env(safe-area-inset-bottom,0px));
+    display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;
+  }
+  .foot-brand{ display:flex; align-items:center; gap:10px; }
+  .foot-brand img{ width:20px; height:20px; object-fit:contain; }
+  footer p{ margin:0; font-size:0.82rem; color:var(--paper-dim); }
+  footer nav{ display:flex; gap:18px; }
+  footer a{ color:var(--paper-dim); text-decoration:none; border-bottom:1px solid rgba(246,240,226,0.25); font-size:0.85rem; transition:color .15s ease; }
+  footer a:hover{ color:var(--paper); }
+</style>
+</head>
+<body>
+
+<div class="playbar" id="playbar"></div>
+<div class="perf"></div>
+
+<div class="ticker">
+  <div class="ticker-track">
+    <span>FREE &amp; AD-FREE</span><span>LIQUID GLASS UI</span><span>BUILT-IN EQUALIZER</span><span>SYNCED LYRICS</span><span>UNIVERSAL APK</span>
+    <span>FREE &amp; AD-FREE</span><span>LIQUID GLASS UI</span><span>BUILT-IN EQUALIZER</span><span>SYNCED LYRICS</span><span>UNIVERSAL APK</span>
+  </div>
+</div>
+
+<div class="wrap">
+  <header class="top">
+    <div class="wordmark">
+      <img src="https://app.aryavl.com/assets/assets/images/arsa-logo.6b8664469176a1cbc68b69165e007f8d.png" alt="ARSA logo">
+      <span>ARSA</span>
+    </div>
+    <nav>
+      <a href="https://aryavl.com" target="_blank" rel="noopener">aryavl.com</a>
+      <a href="https://github.com/AryaVLcom/A.R.S.A-Audio-Resonant-Streaming-Architecture-/releases" target="_blank" rel="noopener">Releases</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="copy">
+      <p class="kicker">Audio Resonant Streaming Architecture</p>
+      <h1>Press play. Skip the noise.</h1>
+      <p class="lede">ARSA streams from YouTube Music with a built-in equalizer and synced lyrics, wrapped in a liquid glass interface — refractive, blurred panels behind every screen. Free to use, and ad-free: nothing to skip, nothing tracking you between songs.</p>
+
+      <div class="badges">
+        <span class="badge"><i></i>Ad-free</span>
+        <span class="badge"><i></i>Liquid glass UI</span>
+        <span class="badge"><i></i>No account needed</span>
+        <span class="badge" id="dlBadge"><i></i><span id="ghCount">…</span> downloads on GitHub</span>
+      </div>
+
+      <div class="cta-row">
+        <a class="btn-download" href="https://github.com/AryaVLcom/A.R.S.A-Audio-Resonant-Streaming-Architecture-/releases/download/Release/app-universal-foss-release.apk" target="_blank" rel="noopener" download="ARSA.apk">
+          <svg viewBox="0 0 24 24"><path d="M12 3v11m0 0l-4-4m4 4l4-4M5 20h14" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Download the APK</span>
+        </a>
+      </div>
+      <p class="fine">Universal build · sideloaded install, not through a store · more at <a href="https://aryavl.com" target="_blank" rel="noopener">aryavl.com</a></p>
+
+      <div class="quick-actions">
+        <div class="qr-wrap" id="qrWrap" aria-label="QR code linking to the APK download"></div>
+        <div class="qa-text">
+          <span>On a different device? Scan to grab the link on your phone.</span>
+          <button type="button" class="copy-link" id="copyLinkBtn">Copy download link</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="art">
+      <img class="sticker" src="https://app.aryavl.com/assets/assets/images/arsa-logo.6b8664469176a1cbc68b69165e007f8d.png" alt="">
+      <svg class="cassette" viewBox="0 0 300 190" fill="none">
+        <rect class="draw" x="6" y="6" width="288" height="178" rx="10" stroke="var(--paper)" stroke-width="3"/>
+        <rect class="draw" x="24" y="26" width="252" height="86" rx="6" stroke="var(--paper-dim)" stroke-width="1.6"/>
+        <line class="draw" x1="150" y1="26" x2="150" y2="112" stroke="var(--paper-dim)" stroke-width="1.6"/>
+        <text x="40" y="52" font-family="Bebas Neue, sans-serif" font-size="20" letter-spacing="2" fill="var(--yellow)">ARSA</text>
+        <text x="40" y="72" font-family="Work Sans, sans-serif" font-size="10" fill="var(--paper-dim)">SIDE A</text>
+        <text x="160" y="72" font-family="Work Sans, sans-serif" font-size="10" fill="var(--paper-dim)">C-90</text>
+
+        <g class="reel" style="transform-origin:88px 138px;">
+          <circle class="draw" cx="88" cy="138" r="26" stroke="var(--paper)" stroke-width="2.4"/>
+          <circle cx="88" cy="138" r="6" fill="var(--paper)"/>
+          <path class="draw" d="M88 118v10M88 148v10M68 138h10M98 138h10M73 123l7 7M96 146l7 7M103 123l-7 7M80 146l-7 7" stroke="var(--paper-dim)" stroke-width="1.6" stroke-linecap="round"/>
+        </g>
+        <g class="reel" style="transform-origin:212px 138px;">
+          <circle class="draw" cx="212" cy="138" r="26" stroke="var(--paper)" stroke-width="2.4"/>
+          <circle cx="212" cy="138" r="6" fill="var(--paper)"/>
+          <path class="draw" d="M212 118v10M212 148v10M192 138h10M222 138h10M197 123l7 7M220 146l7 7M227 123l-7 7M204 146l-7 7" stroke="var(--paper-dim)" stroke-width="1.6" stroke-linecap="round"/>
+        </g>
+        <path class="draw" d="M112 130 Q150 150 188 130" stroke="var(--red)" stroke-width="1.6" fill="none"/>
+      </svg>
+      <div class="rec"><span class="dot"></span>REC <span id="recTime">00:00</span></div>
+    </div>
+  </section>
+
+  <div class="reveal">
+    <div class="counter">
+      <span class="time">00:00</span><span class="rule"></span><h2>What's in it</h2>
+    </div>
+    <section class="specs">
+      <ul class="spec-list">
+        <li class="spec-row"><span class="spec-key">engine</span><span class="spec-val"><b>YouTube Music integration</b> — search and stream without a separate account setup.</span></li>
+        <li class="spec-row"><span class="spec-key">interface</span><span class="spec-val"><b>Liquid glass, on-device</b> — real-time refractive, blurred panels behind the artwork (that's the app; this page keeps it flat by design).</span></li>
+        <li class="spec-row"><span class="spec-key">lyrics</span><span class="spec-val"><b>Synced, via AirbeatzLyrics</b> — follows the track line by line as it plays.</span></li>
+        <li class="spec-row"><span class="spec-key">tuning</span><span class="spec-val"><b>Built-in equalizer</b> — shape the sound per track or per device.</span></li>
+        <li class="spec-row"><span class="spec-key">language</span><span class="spec-val"><b>Multi-language support</b> — the interface isn't locked to English.</span></li>
+        <li class="spec-row"><span class="spec-key">cost</span><span class="spec-val"><b>Free and ad-free</b> — no interruptions, no pop-ups, nothing tracking you between songs.</span></li>
+        <li class="spec-row"><span class="spec-key">build</span><span class="spec-val"><b>Universal APK</b> — one file, any architecture, distributed straight from GitHub Releases.<span id="buildMeta" class="meta-live"></span></span></li>
+      </ul>
+    </section>
+  </div>
+
+  <div class="reveal">
+    <div class="counter">
+      <span class="time">14:20</span><span class="rule"></span><h2>Getting it installed</h2>
+    </div>
+    <section class="install">
+      <div class="step"><span class="t">00:08</span><p><b>Tap Download the APK</b> above — it pulls the latest universal build straight from the GitHub release.</p></div>
+      <div class="step"><span class="t">00:15</span><p><b>Allow installs from this source</b> if your phone asks — this only shows up because ARSA isn't on the Play Store.</p></div>
+      <div class="step"><span class="t">00:21</span><p><b>Open the downloaded file</b> and confirm the install.</p></div>
+      <div class="step"><span class="t">00:26</span><p><b>Open ARSA</b> and start playing.</p></div>
+    </section>
+  </div>
+
+  <div class="reveal">
+    <div class="counter">
+      <span class="time">28:45</span><span class="rule"></span><h2>Who's behind it</h2>
+    </div>
+    <section class="about">
+      <p class="side-label">side B</p>
+      <div class="about-row">
+        <img src="https://app.aryavl.com/assets/assets/images/arsa-logo.6b8664469176a1cbc68b69165e007f8d.png" alt="ARSA logo">
+        <p>ARSA is <b>built and maintained solo by Arya</b>, who also runs <a href="https://aryavl.com" target="_blank" rel="noopener">aryavl.com</a> — a personal studio for software and design projects. This page, the app, and the releases behind it are all one-person work, updated whenever there's time to sit down and ship.</p>
+      </div>
+    </section>
+  </div>
+
+  <div class="reveal">
+    <div class="counter">
+      <span class="time">41:10</span><span class="rule"></span><h2>Before you install</h2>
+    </div>
+    <section class="faq">
+      <div class="qa">
+        <h3>Why isn't this on the Play Store?</h3>
+        <p>It's distributed directly instead — that skips the review queue and store update delays, but means allowing one sideload prompt on first install.</p>
+      </div>
+      <div class="qa">
+        <h3>How do I get updates?</h3>
+        <p>New builds land on the <a href="https://github.com/AryaVLcom/A.R.S.A-Audio-Resonant-Streaming-Architecture-/releases" target="_blank" rel="noopener">GitHub Releases</a> page as they're ready — there's no in-app auto-updater yet, so check back there.</p>
+      </div>
+      <div class="qa">
+        <h3>Do I need a YouTube Music account?</h3>
+        <p>No separate account setup — ARSA streams through its own integration out of the box.</p>
+      </div>
+      <div class="qa">
+        <h3>Are there ads?</h3>
+        <p>None. No banners, no interstitials, nothing sponsored between tracks.</p>
+      </div>
+      <div class="qa">
+        <h3>Is it safe to sideload?</h3>
+        <p>Only ever grab the APK from the official link above or the Releases page — not a mirror or a random upload elsewhere.</p>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <div class="foot-brand">
+      <img src="https://app.aryavl.com/assets/assets/images/arsa-logo.6b8664469176a1cbc68b69165e007f8d.png" alt="">
+      <p>ARSA · built solo by Arya</p>
+    </div>
+    <nav>
+      <a href="https://aryavl.com" target="_blank" rel="noopener">aryavl.com</a>
+      <a href="https://github.com/AryaVLcom/A.R.S.A-Audio-Resonant-Streaming-Architecture-/releases" target="_blank" rel="noopener">Releases</a>
+    </nav>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // scroll reveal
+  var targets = document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window && !reduce){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold:0.1 });
+    targets.forEach(function(t){ io.observe(t); });
+  } else {
+    targets.forEach(function(t){ t.classList.add('in'); });
+  }
+
+  // svg draw-in for the cassette line art
+  if(!reduce){
+    document.querySelectorAll('.cassette .draw').forEach(function(el){
+      try{
+        var len = el.getTotalLength();
+        el.style.strokeDasharray = len;
+        el.style.strokeDashoffset = len;
+        el.getBoundingClientRect();
+        el.style.transition = 'stroke-dashoffset 1.3s ease forwards';
+        requestAnimationFrame(function(){ el.style.strokeDashoffset = 0; });
+      }catch(e){}
+    });
+  }
+
+  var APK_URL = 'https://github.com/AryaVLcom/A.R.S.A-Audio-Resonant-Streaming-Architecture-/releases/download/Release/app-universal-foss-release.apk';
+
+  // real GitHub download count (+ size, + last updated) for the release asset — fetched fresh on every page load
+  (function(){
+    var el = document.getElementById('ghCount');
+    var badge = document.getElementById('dlBadge');
+    var metaEl = document.getElementById('buildMeta');
+    if(!el) return;
+    fetch('https://api.github.com/repos/AryaVLcom/A.R.S.A-Audio-Resonant-Streaming-Architecture-/releases/tags/Release', {
+      headers: { 'Accept': 'application/vnd.github+json' }
+    })
+      .then(function(r){ if(!r.ok) throw new Error('status ' + r.status); return r.json(); })
+      .then(function(data){
+        var assets = data.assets || [];
+        var asset = assets.find(function(a){ return a.name === 'app-universal-foss-release.apk'; });
+        var count = asset ? asset.download_count : assets.reduce(function(s, a){ return s + (a.download_count || 0); }, 0);
+        el.textContent = count.toLocaleString();
+
+        if(metaEl){
+          var parts = [];
+          if(asset && asset.size){ parts.push((asset.size / (1024 * 1024)).toFixed(1) + ' MB'); }
+          if(data.published_at){
+            var d = new Date(data.published_at);
+            parts.push('updated ' + d.toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' }));
+          }
+          if(parts.length) metaEl.textContent = ' (' + parts.join(' · ') + ')';
+        }
+      })
+      .catch(function(){
+        // GitHub's API is unreachable from here (blocked network, rate limit, offline, etc.) — fail quietly
+        if(badge) badge.style.display = 'none';
+      });
+  })();
+
+  // QR code for the download link, generated client-side (no external image)
+  (function(){
+    var qrWrap = document.getElementById('qrWrap');
+    if(!qrWrap) return;
+    try{
+      if(typeof qrcode !== 'function') throw new Error('qr lib unavailable');
+      var qr = qrcode(0, 'M');
+      qr.addData(APK_URL);
+      qr.make();
+      qrWrap.innerHTML = qr.createSvgTag({ scalable: true });
+    }catch(e){
+      qrWrap.style.display = 'none';
+    }
+  })();
+
+  // copy-link button
+  (function(){
+    var btn = document.getElementById('copyLinkBtn');
+    if(!btn) return;
+    btn.addEventListener('click', function(){
+      var reset = function(){ btn.textContent = 'Copy download link'; btn.classList.remove('copied'); };
+      var done = function(){ btn.textContent = 'Copied!'; btn.classList.add('copied'); setTimeout(reset, 2000); };
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(APK_URL).then(done).catch(function(){});
+      }
+    });
+  })();
+
+  // scroll progress bar (tape play position)
+  (function(){
+    var bar = document.getElementById('playbar');
+    if(!bar) return;
+    var update = function(){
+      var h = document.documentElement;
+      var max = h.scrollHeight - h.clientHeight;
+      var pct = max > 0 ? (h.scrollTop / max) * 100 : 0;
+      bar.style.width = pct + '%';
+    };
+    document.addEventListener('scroll', update, { passive: true });
+    update();
+  })();
+
+  // live "REC" counter, cosmetic — ticks up while the page is open
+  var recEl = document.getElementById('recTime');
+  if(recEl){
+    var start = Date.now();
+    setInterval(function(){
+      var s = Math.floor((Date.now() - start) / 1000);
+      var m = String(Math.floor(s / 60)).padStart(2, '0');
+      var ss = String(s % 60).padStart(2, '0');
+      recEl.textContent = m + ':' + ss;
+    }, 1000);
+  }
+
+  // subtle mouse-parallax tilt on the cassette art, desktop pointers only
+  var art = document.querySelector('.art');
+  var cassette = document.querySelector('.cassette');
+  if(art && cassette && !reduce && window.matchMedia('(pointer: fine)').matches){
+    art.addEventListener('mousemove', function(e){
+      var r = art.getBoundingClientRect();
+      var x = (e.clientX - r.left) / r.width - 0.5;
+      var y = (e.clientY - r.top) / r.height - 0.5;
+      cassette.style.transform = 'rotateX(' + (y * -8) + 'deg) rotateY(' + (x * 8) + 'deg)';
+    });
+    art.addEventListener('mouseleave', function(){
+      cassette.style.transform = '';
+    });
+  }
+})();
+</script>
+
+</body>
+</html>
