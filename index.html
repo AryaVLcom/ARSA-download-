@@ -55,7 +55,7 @@
   .ticker{overflow:hidden;white-space:nowrap;border-top:2px solid rgba(246,240,226,.14);border-bottom:2px solid rgba(246,240,226,.14);background:var(--ink);}
   .ticker-track{display:inline-flex;width:max-content;animation:tickerMove 24s linear infinite;}
   .ticker-track span{display:inline-flex;align-items:center;padding:9px 22px;font-family:'Bebas Neue',sans-serif;font-size:.9rem;letter-spacing:.08em;color:var(--yellow);flex:none;}
-  .ticker-track span::after{content:'e2 97 8f';margin-left:22px;font-size:.5rem;color:var(--paper-dim);}
+  .ticker-track span::after{content:'\25CF';margin-left:22px;font-size:.5rem;color:var(--paper-dim);}
   .ticker-track span:nth-child(3n+2){color:var(--red);}
   @keyframes tickerMove{from{transform:translateX(0);}to{transform:translateX(-50%);}}
   @media(prefers-reduced-motion:reduce){.ticker-track{animation:none;}}
@@ -300,7 +300,27 @@
     });
   }
 
-  // Fetch /releases/latest - always gets the most recent published release
+  // Total downloads across ALL releases (paginated, 100 per page)
+  function fetchAllReleases(page,acc){
+    return fetch('https://api.github.com/repos/'+REPO+'/releases?per_page=100&page='+page,{headers:{'Accept':'application/vnd.github+json'}})
+      .then(function(r){if(!r.ok)throw new Error('status '+r.status);return r.json();})
+      .then(function(list){
+        acc=acc.concat(list);
+        if(list.length===100&&page<10)return fetchAllReleases(page+1,acc);
+        return acc;
+      });
+  }
+  fetchAllReleases(1,[])
+    .then(function(releases){
+      var total=0;
+      releases.forEach(function(rel){
+        (rel.assets||[]).forEach(function(a){total+=a.download_count||0;});
+      });
+      if(ghCountEl)ghCountEl.textContent=total.toLocaleString();
+    })
+    .catch(function(){if(dlBadge)dlBadge.style.display='none';});
+
+  // Fetch /releases/latest - always gets the most recent published release (button + version tag)
   fetch('https://api.github.com/repos/'+REPO+'/releases/latest',{headers:{'Accept':'application/vnd.github+json'}})
     .then(function(r){if(!r.ok)throw new Error('status '+r.status);return r.json();})
     .then(function(data){
@@ -315,9 +335,6 @@
       if(dlBtnLabel)dlBtnLabel.textContent='Download the APK';
       // Version pill
       if(versionTag&&data.tag_name){versionTag.textContent=data.tag_name;versionTag.style.opacity='1';}
-      // Download count
-      var total=assets.reduce(function(s,a){return s+(a.download_count||0);},0);
-      if(ghCountEl)ghCountEl.textContent=total.toLocaleString();
       // Build meta
       if(buildMeta){
         var parts=[];
@@ -331,7 +348,6 @@
     .catch(function(){
       if(dlBtn){dlBtn.href=RELEASES_PAGE;dlBtn.removeAttribute('aria-disabled');}
       if(dlBtnLabel)dlBtnLabel.textContent='Go to Releases';
-      if(dlBadge)dlBadge.style.display='none';
       initQR(RELEASES_PAGE);initCopyBtn(RELEASES_PAGE);
     });
 
