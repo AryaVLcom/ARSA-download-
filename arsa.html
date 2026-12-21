@@ -2460,6 +2460,7 @@
             <li>Android 8.0 or newer</li>
             <li>No sign-in needed</li>
             <li>Free &amp; ad-free</li>
+            <li id="total-dl" class="num" hidden></li>
           </ul>
         </div>
 
@@ -3362,8 +3363,17 @@
       const published = (list) => Array.isArray(list) ? list.filter((r) => !r.draft && !r.prerelease) : [];
       const getJson = (url, opts) => fetch(url, opts).then((r) => r.ok ? r.json() : Promise.reject(r.status));
       let releasesShown = false;
-      getJson("https://api.github.com/repos/AryaVLcom/A.R.S.A-Audio-Resonant-Streaming-Architecture-/releases?per_page=5", { cache: "no-cache" }).then(published)
-        .then((list) => { if (list.length) { renderReleases(list, false); releasesShown = true; } })
+      getJson("https://api.github.com/repos/AryaVLcom/A.R.S.A-Audio-Resonant-Streaming-Architecture-/releases?per_page=100", { cache: "no-cache" }).then(published)
+        .then((list) => {
+          const androidList = list.filter((r) => (r.assets || []).some((a) => /\.apk$/i.test(a.name)));
+          const totalApk = list.reduce((sum, r) => sum + (r.assets || []).filter((a) => /\.apk$/i.test(a.name)).reduce((n, a) => n + (a.download_count || 0), 0), 0);
+          if (totalApk > 0) {
+            const el = $("total-dl");
+            el.textContent = totalApk.toLocaleString("en-US") + " downloads";
+            el.hidden = false;
+          }
+          if (androidList.length) { renderReleases(androidList, true); releasesShown = true; }
+        })
         .catch(() => { })
         .then(() => getJson("https://api.github.com/repos/AryaVLcom/A.R.S.A/releases?per_page=10"))
         .then(published)

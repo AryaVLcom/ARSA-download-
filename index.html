@@ -952,7 +952,7 @@
           ${renderIcon(app)}
           <div class="card-info">
             <h3>${app.name}</h3>
-            <div class="card-sub">${app.category} &middot; ${app.version}</div>
+            <div class="card-sub">${app.category} &middot; ${app.version}${app.downloads != null ? ` &middot; ${app.downloads.toLocaleString("en-US")} downloads` : ""}</div>
           </div>
         </div>
         <p class="card-desc">${app.desc}</p>
@@ -993,14 +993,46 @@
       document.getElementById("backdrop").addEventListener("click", e => { if (e.target.id === "backdrop") closeSheet(); });
       document.addEventListener("keydown", e => { if (e.key === "Escape") closeSheet(); });
 
-      fetch("https://api.github.com/repos/AryaVLcom/A.R.S.A-Audio-Resonant-Streaming-Architecture-/releases/latest")
+      fetch("https://api.github.com/repos/AryaVLcom/A.R.S.A-Audio-Resonant-Streaming-Architecture-/releases?per_page=100")
         .then(r => r.ok ? r.json() : null)
-        .then(rel => {
-          if (!rel || !rel.tag_name) return;
-          APPS[0].version = rel.tag_name;
-          document.getElementById("spot-meta").textContent = `Arya VL · ${rel.tag_name} · Android 8.0+ · Free`;
-          const apk = (rel.assets || []).find(a => /universal\.apk$/.test(a.name)) || (rel.assets || []).find(a => /\.apk$/.test(a.name));
-          if (apk && apk.browser_download_url) document.getElementById("spot-apk").href = apk.browser_download_url;
+        .then(releases => {
+          if (!Array.isArray(releases) || !releases.length) return;
+          let androidDownloads = 0;
+          let desktopDownloads = 0;
+          let latestAndroid = null;
+          let desktopRel = null;
+
+          for (const rel of releases) {
+            const assets = rel.assets || [];
+            if (rel.tag_name === "desktop-latest") {
+              desktopRel = rel;
+              for (const a of assets) {
+                if (/\.(exe|msi|zip|dmg)$/i.test(a.name)) desktopDownloads += (a.download_count || 0);
+              }
+            } else {
+              if (!rel.draft && !rel.prerelease && !latestAndroid && assets.some(a => /\.apk$/i.test(a.name))) {
+                latestAndroid = rel;
+              }
+              for (const a of assets) {
+                if (/\.apk$/i.test(a.name)) androidDownloads += (a.download_count || 0);
+              }
+            }
+          }
+
+          if (latestAndroid) {
+            APPS[0].version = latestAndroid.tag_name;
+            const apk = (latestAndroid.assets || []).find(a => /universal\.apk$/i.test(a.name)) || (latestAndroid.assets || []).find(a => /\.apk$/i.test(a.name));
+            if (apk && apk.browser_download_url) document.getElementById("spot-apk").href = apk.browser_download_url;
+          }
+          APPS[0].downloads = androidDownloads;
+          document.getElementById("spot-meta").textContent =
+            `Arya VL · ${APPS[0].version} · ${androidDownloads.toLocaleString("en-US")} downloads · Android 8.0+ · Free`;
+
+          if (desktopRel) {
+            const verMatch = (desktopRel.name || "").match(/\d+(?:\.\d+)+/);
+            if (verMatch) APPS[1].version = "v" + verMatch[0];
+          }
+          APPS[1].downloads = desktopDownloads;
           render();
         })
         .catch(() => { });

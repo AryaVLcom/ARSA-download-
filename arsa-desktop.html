@@ -1484,6 +1484,7 @@
             <li>Windows 10/11 (64-bit) &amp; macOS</li>
             <li>No account required</li>
             <li>Free &amp; ad-free</li>
+            <li id="dl-count-hero" class="num" hidden></li>
           </ul>
         </div>
 
@@ -1986,10 +1987,11 @@
           const winZip = assets.find((a) => /portable\.zip$/i.test(a.name));
           const macArm = assets.find((a) => /apple-silicon\.dmg$/i.test(a.name));
           const macIntel = assets.find((a) => /mac-intel\.dmg$/i.test(a.name));
+          const downloads = assets.filter((a) => /\.(exe|msi|zip|dmg)$/i.test(a.name)).reduce((n, a) => n + (a.download_count || 0), 0);
           const notes = rel.highlights || (rel.body || "").split("\n").map((l) => l.trim()).filter((l) => /^[-*] /.test(l)).map((l) => l.replace(/^[-*] /, "")).slice(0, 4);
           const row = document.createElement("article"); row.className = "rel";
           row.innerHTML =
-            '<div class="ver"><b>' + esc(rel.tag_name) + '</b>' + (i === 0 ? '<span class="new">Latest</span>' : '') + '</div>' +
+            '<div class="ver"><b>' + esc(rel.tag_name) + '</b>' + (i === 0 ? '<span class="new">Latest</span>' : '') + (live ? '<small class="num">' + downloads.toLocaleString("en-US") + ' downloads</small>' : '') + '</div>' +
             '<div class="notes"><h3>' + esc(rel.name || rel.tag_name) + '</h3>' + (notes.length ? '<ul>' + notes.map((n) => '<li>' + esc(n) + '</li>').join("") + '</ul>' : '<p>See release notes on GitHub.</p>') + '</div>' +
             '<div class="side">' +
             '<a class="btn btn-tint btn-small" href="' + esc((winExe && winExe.browser_download_url) || rel.html_url) + '" target="_blank" rel="noopener">Windows</a>' +
@@ -1999,6 +2001,11 @@
           box.appendChild(row);
           if (i === 0) {
             $("ver-badge").textContent = rel.tag_name;
+            if (live) {
+              const hc = $("dl-count-hero");
+              hc.textContent = downloads.toLocaleString("en-US") + " downloads";
+              hc.hidden = false;
+            }
             if (winExe && winExe.browser_download_url) {
               document.querySelectorAll("[data-latest-win]").forEach((a) => a.href = winExe.browser_download_url);
               if (winExe.size) { $("dl-size").textContent = (winExe.size / 1048576).toFixed(0) + " MB"; $("dl-size").hidden = false; }
