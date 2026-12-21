@@ -752,7 +752,8 @@
         </div>
         <div class="spotlight-copy">
           <h1>A.R.S.A</h1>
-          <div class="spotlight-meta" id="spot-meta">Arya VL &middot; v1.5.8 &middot; 485 downloads &middot; Android 8.0+ &middot; Free</div>
+          <div class="spotlight-meta" id="spot-meta">Arya VL &middot; v1.5.10 &middot; 490 downloads &middot; Android
+            8.0+ &middot; Free</div>
           <p class="spotlight-desc">Ad-free YouTube Music client for Android with word-synced lyrics, 15-band AutoEq
             equalizer, offline downloads, and live radio.</p>
         </div>
@@ -847,7 +848,7 @@
           category: "Music & Audio",
           tab: "android",
           devices: ["android"],
-          version: "v1.5.8",
+          version: "v1.5.10",
           downloads: 485,
           icon: "arsa-icon.png",
           desc: "Music player for Android with synced lyrics, 15-band AutoEq equalizer, offline downloads, and live radio.",
@@ -1027,11 +1028,11 @@
         try {
           const hit = JSON.parse(localStorage.getItem(key) || "null");
           if (hit && Date.now() - hit.t < CACHE_TTL) return Promise.resolve(hit.d);
-        } catch {}
+        } catch { }
         return fetch(url)
           .then(r => r.ok ? r.json() : null)
           .then(d => {
-            if (d) try { localStorage.setItem(key, JSON.stringify({ t: Date.now(), d })); } catch {}
+            if (d) try { localStorage.setItem(key, JSON.stringify({ t: Date.now(), d })); } catch { }
             return d;
           })
           .catch(() => null);
