@@ -711,7 +711,7 @@
 
   <header class="topbar">
     <div class="wrap topbar-row">
-      <a class="logo" href="/">
+      <a class="logo" href="index.html">
         <img src="arya-vault-logo.png" alt="ARYA VAULT" onerror="this.src='https://aryavl.com/favicon.png'">
         ARYA <span>VAULT</span>
       </a>
@@ -758,7 +758,7 @@
         </div>
       </div>
       <div class="spotlight-actions">
-        <a class="btn-fill" href="/arsa">View app</a>
+        <a class="btn-fill" href="arsa.html">View app</a>
         <a class="btn-outline" id="spot-apk"
           href="https://github.com/AryaVLcom/A.R.S.A-Audio-Resonant-Streaming-Architecture-/releases/latest"
           target="_blank" rel="noopener" onclick="event.stopPropagation()">APK</a>
@@ -777,7 +777,7 @@
     <footer>
       <span>ARYA VAULT &middot; Arya VL</span>
       <div class="links">
-        <a href="/arsa">A.R.S.A Android</a>
+        <a href="arsa.html">A.R.S.A Android</a>
         <a href="https://aryavl.com" target="_blank" rel="noopener">aryavl.com</a>
         <a href="https://discord.gg/MrAsmy6AkN" target="_blank" rel="noopener">Discord</a>
         <a href="https://github.com/AryaVLcom" target="_blank" rel="noopener">GitHub</a>
@@ -852,7 +852,7 @@
           icon: "arsa-icon.png",
           desc: "Music player for Android with synced lyrics, 15-band AutoEq equalizer, offline downloads, and live radio.",
           platform: "Android 8.0+",
-          href: "/arsa",
+          href: "arsa.html",
           cta: "Open"
         },
         {
@@ -861,12 +861,12 @@
           category: "Music & Audio",
           tab: "desktop",
           devices: ["windows", "macos"],
-          version: "v1.2.5",
+          version: "v1.2.6",
           downloads: 8,
           icon: "arsa-icon.png",
           desc: "Native desktop music player for Windows and macOS with Arya Equalizer, AutoMix, Disc Studio, and 8spine modules.",
           platform: "Windows · macOS",
-          href: "/arsa-desktop",
+          href: "arsa-desktop.html",
           cta: "Open"
         },
         {
@@ -880,7 +880,7 @@
           icon: "vantage-icon.png",
           desc: "Native Windows media player built on LibVLC 4.0 with hardware decoding, frame stepping, audio/subtitle sync, and equalizer.",
           platform: "Windows 10/11",
-          href: "/vantage",
+          href: "vantage.html",
           cta: "Open"
         },
         {
@@ -893,7 +893,7 @@
           icon: "vantage-icon.png",
           desc: "Android companion build of Vantage media player. Currently in development.",
           platform: "Android · Coming soon",
-          href: "/vantage#android",
+          href: "vantage.html#android",
           cta: "Coming soon"
         },
         {
@@ -1015,8 +1015,8 @@
       qInput.addEventListener("input", () => { q = qInput.value; qClear.hidden = !q; render(); });
       qClear.addEventListener("click", () => { q = ""; qInput.value = ""; qClear.hidden = true; qInput.focus(); render(); });
 
-      spotlight.addEventListener("click", () => { window.location.href = "/arsa"; });
-      spotlight.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); window.location.href = "/arsa"; } });
+      spotlight.addEventListener("click", () => { window.location.href = "arsa.html"; });
+      spotlight.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); window.location.href = "arsa.html"; } });
 
       document.getElementById("s-close").addEventListener("click", closeSheet);
       document.getElementById("backdrop").addEventListener("click", e => { if (e.target.id === "backdrop") closeSheet(); });
