@@ -1115,11 +1115,6 @@
         transform-style: flat;
       }
 
-      .card {
-        content-visibility: auto;
-        contain-intrinsic-size: 168px;
-      }
-
       .topbar::before {
         -webkit-backdrop-filter: blur(16px) saturate(175%);
         backdrop-filter: blur(16px) saturate(175%);
@@ -1551,7 +1546,7 @@
           ${renderIcon(app)}
           <div class="card-info">
             <h3>${app.name}</h3>
-            <div class="card-sub">${app.category} &middot; ${app.version}${app.downloads != null ? ` &middot; ${app.downloads.toLocaleString("en-US")} downloads` : ""}</div>
+            <div class="card-sub" data-app-sub="${app.id}">${app.category} &middot; ${app.version}${app.downloads != null ? ` &middot; ${app.downloads.toLocaleString("en-US")} downloads` : ""}</div>
           </div>
         </div>
         <p class="card-desc">${app.desc}</p>
@@ -1662,15 +1657,24 @@
                                 if (verMatch) APPS[1].version = "v" + verMatch[0];
                               }
                               APPS[1].downloads = desktopDownloads;
-                              render();
+                              updateMetaInPlace();
                             });
+
+                          function updateMetaInPlace() {
+                            for (const app of APPS) {
+                              const subEl = document.querySelector(`[data-app-sub="${app.id}"]`);
+                              if (subEl) {
+                                subEl.textContent = `${app.category} · ${app.version}${app.downloads != null ? ` · ${app.downloads.toLocaleString("en-US")} downloads` : ""}`;
+                              }
+                            }
+                          }
 
                           cachedJson("av_vantage_rel", "https://api.github.com/repos/AryaVLcom/ARSA-download-/releases/tags/vantage-windows-latest")
                             .then(rel => {
                               if (!rel || !Array.isArray(rel.assets)) return;
                               const vCount = rel.assets.reduce((n, a) => n + (a.download_count || 0), 0);
                               const vApp = APPS.find(a => a.id === "vantage-windows");
-                              if (vApp) { vApp.downloads = vCount; render(); }
+                              if (vApp) { vApp.downloads = vCount; updateMetaInPlace(); }
                             });
 
                           render();
