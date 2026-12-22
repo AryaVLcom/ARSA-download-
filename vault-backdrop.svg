@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <radialGradient id="g1" cx="16%" cy="18%" r="52%">
+      <stop offset="0%" stop-color="#8b5cf6" stop-opacity="0.82"/>
+      <stop offset="55%" stop-color="#6d28d9" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#07080f" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="g2" cx="84%" cy="22%" r="48%">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.78"/>
+      <stop offset="55%" stop-color="#059669" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#07080f" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="g3" cx="72%" cy="80%" r="50%">
+      <stop offset="0%" stop-color="#ec4899" stop-opacity="0.72"/>
+      <stop offset="55%" stop-color="#be185d" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#07080f" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="g4" cx="22%" cy="82%" r="48%">
+      <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.76"/>
+      <stop offset="55%" stop-color="#0284c7" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#07080f" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ribbon" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#a78bfa" stop-opacity="0.55"/>
+      <stop offset="50%" stop-color="#34d399" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.55"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="1000" fill="#07080f"/>
+  <rect width="1600" height="1000" fill="url(#g1)"/>
+  <rect width="1600" height="1000" fill="url(#g2)"/>
+  <rect width="1600" height="1000" fill="url(#g3)"/>
+  <rect width="1600" height="1000" fill="url(#g4)"/>
+  <path d="M-100 680 C 320 420, 620 820, 1040 460 C 1320 220, 1500 320, 1720 140" fill="none" stroke="url(#ribbon)" stroke-width="58" stroke-linecap="round" opacity="0.42"/>
+  <path d="M-80 280 C 360 120, 740 520, 1180 280 C 1420 150, 1540 240, 1700 420" fill="none" stroke="url(#ribbon)" stroke-width="26" stroke-linecap="round" opacity="0.32"/>
+</svg>

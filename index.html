@@ -13,6 +13,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet"
     href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&family=Roboto:wght@400;500;700&display=swap">
+  <link rel="modulepreload" href="lib/liquid-glass.js">
+  <link rel="modulepreload" href="lib/components.js">
+  <script type="module" src="lib/components.js"></script>
   <style>
     :root {
       --bg: #07080d;
@@ -53,36 +56,23 @@
       overflow-x: hidden;
     }
 
-    /* ---------- High-contrast colorful backdrop so Liquid Glass refraction visibly bends light ---------- */
-    .ambient-canvas {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-      overflow: hidden;
-      background:
-        radial-gradient(62% 52% at 14% 12%, rgba(139, 92, 246, 0.56) 0%, rgba(139, 92, 246, 0) 68%),
-        radial-gradient(55% 48% at 86% 18%, rgba(16, 185, 129, 0.50) 0%, rgba(16, 185, 129, 0) 66%),
-        radial-gradient(52% 50% at 72% 78%, rgba(236, 72, 153, 0.44) 0%, rgba(236, 72, 153, 0) 68%),
-        radial-gradient(48% 46% at 18% 82%, rgba(6, 182, 212, 0.46) 0%, rgba(6, 182, 212, 0) 68%),
-        linear-gradient(155deg, #07080f 0%, #0d1020 48%, #070910 100%);
+    /* ---------- High-contrast colorful backdrop for liquidglass.dev real refraction ---------- */
+    .vault-stage {
+      position: relative;
+      min-height: 100vh;
+      --lg-accent: #10b981;
+      --lg-surface: #07080f;
     }
 
-    .ambient-canvas::before {
-      content: "";
-      position: absolute;
-      inset: -12%;
-      background:
-        repeating-linear-gradient(
-          -28deg,
-          rgba(255, 255, 255, 0) 0px,
-          rgba(255, 255, 255, 0) 52px,
-          rgba(255, 255, 255, 0.055) 52px,
-          rgba(255, 255, 255, 0.055) 55px
-        ),
-        radial-gradient(circle at 46% 36%, rgba(56, 189, 248, 0.34), transparent 34%),
-        radial-gradient(circle at 60% 58%, rgba(168, 85, 247, 0.32), transparent 36%);
-      filter: contrast(1.18);
+    .vault-backdrop-img {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+      pointer-events: none;
+      user-select: none;
     }
 
     .topbar,
@@ -92,80 +82,28 @@
       z-index: 2;
     }
 
-    /* ---------- True Layered Liquid Glass System ----------
-       Layer 0 (::before): optical SVG feDisplacementMap refraction + saturation + inner shadow
-       Layer 1 (::after):  directional top-left specular rim highlight
-       Layer 2 (> *):      crisp foreground text, icons & controls on their own layer
-    */
-    .lg-surface {
-      position: relative;
-      isolation: isolate;
-      overflow: hidden;
-      background: transparent !important;
-      border: 0 !important;
+    /* Let liquidglass.dev <lg-panel> own its optical background, rim specular & refraction */
+    lg-panel.vault-panel {
+      display: block;
+      width: 100%;
+      color: var(--text);
     }
 
-    .lg-surface::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      z-index: 0;
-      border-radius: inherit;
-      background: linear-gradient(
-        145deg,
-        rgba(255, 255, 255, 0.14) 0%,
-        rgba(22, 26, 38, 0.44) 38%,
-        rgba(12, 14, 24, 0.56) 100%
-      );
-      -webkit-backdrop-filter: blur(20px) saturate(190%) brightness(1.08);
-      backdrop-filter: url(#liquid-glass-refract) blur(18px) saturate(190%) brightness(1.08);
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.36),
-        inset 1px 0 0 rgba(255, 255, 255, 0.22),
-        inset 0 -14px 28px rgba(0, 0, 0, 0.38),
-        0 18px 44px rgba(0, 0, 0, 0.42);
-      transition: background 0.2s ease, box-shadow 0.2s ease;
+    lg-panel.vault-panel .spotlight-inner {
+      padding: 24px 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
     }
 
-    .lg-surface::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      z-index: 1;
-      border-radius: inherit;
-      padding: 1px;
-      pointer-events: none;
-      background: linear-gradient(
-        135deg,
-        rgba(255, 255, 255, 0.72) 0%,
-        rgba(255, 255, 255, 0.26) 18%,
-        rgba(255, 255, 255, 0.04) 48%,
-        rgba(166, 242, 209, 0.16) 80%,
-        rgba(255, 255, 255, 0.30) 100%
-      );
-      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-      -webkit-mask-composite: xor;
-      mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-      mask-composite: exclude;
-    }
-
-    .lg-surface > * {
-      position: relative;
-      z-index: 2;
-    }
-
-    .lg-surface:hover::before {
-      background: linear-gradient(
-        145deg,
-        rgba(255, 255, 255, 0.19) 0%,
-        rgba(30, 35, 52, 0.48) 38%,
-        rgba(15, 18, 30, 0.58) 100%
-      );
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.48),
-        inset 1px 0 0 rgba(255, 255, 255, 0.28),
-        inset 0 -14px 28px rgba(0, 0, 0, 0.32),
-        0 22px 50px rgba(0, 0, 0, 0.50);
+    lg-panel.vault-panel .card-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 18px;
+      height: 100%;
     }
 
     a {
@@ -398,16 +336,9 @@
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.42), 0 6px 18px rgba(5, 150, 105, 0.28);
     }
 
-    /* ---------- Flagship Spotlight Row (True Liquid Glass) ---------- */
+    /* ---------- Flagship Spotlight Row (liquidglass.dev <lg-panel>) ---------- */
     .spotlight {
       margin-top: 20px;
-      padding: 24px 26px;
-      border-radius: 22px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-      flex-wrap: wrap;
       cursor: pointer;
       transition: transform 0.2s ease;
     }
@@ -537,11 +468,6 @@
     }
 
     .card {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      padding: 18px;
-      border-radius: 20px;
       cursor: pointer;
       transition: transform 0.2s ease;
     }
@@ -844,18 +770,8 @@
 </head>
 
 <body>
-  <!-- Optical Liquid Glass SVG Refraction Filter (edge-weighted feDisplacementMap) -->
-  <svg width="0" height="0" style="position:fixed;pointer-events:none" aria-hidden="true">
-    <defs>
-      <filter id="liquid-glass-refract" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
-        <feImage preserveAspectRatio="none" result="rimMap"
-          href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'><defs><linearGradient id='gx' x1='0' y1='0' x2='1' y2='0'><stop offset='0%' stop-color='rgb(255,128,128)'/><stop offset='14%' stop-color='rgb(142,128,128)'/><stop offset='50%' stop-color='rgb(128,128,128)'/><stop offset='86%' stop-color='rgb(114,128,128)'/><stop offset='100%' stop-color='rgb(0,128,128)'/></linearGradient><linearGradient id='gy' x1='0' y1='0' x2='0' y2='1'><stop offset='0%' stop-color='rgb(128,255,128)'/><stop offset='14%' stop-color='rgb(128,142,128)'/><stop offset='50%' stop-color='rgb(128,128,128)'/><stop offset='86%' stop-color='rgb(128,114,128)'/><stop offset='100%' stop-color='rgb(128,0,128)'/></linearGradient></defs><rect width='200' height='200' fill='url(%23gx)'/><rect width='200' height='200' fill='url(%23gy)' style='mix-blend-mode:overlay'/></svg>" />
-        <feGaussianBlur in="rimMap" stdDeviation="2.5" result="smoothMap" />
-        <feDisplacementMap in="SourceGraphic" in2="smoothMap" scale="16" xChannelSelector="R" yChannelSelector="G" />
-      </filter>
-    </defs>
-  </svg>
-  <div class="ambient-canvas" aria-hidden="true"></div>
+  <div class="vault-stage" data-lg-backdrop=".vault-backdrop-img">
+  <img class="vault-backdrop-img" src="vault-backdrop.svg" alt="" aria-hidden="true">
 
   <header class="topbar">
     <div class="wrap topbar-row">
@@ -891,8 +807,10 @@
       <button class="chip" data-device="web">Web</button>
     </div>
 
-    <!-- Spotlight for A.R.S.A Android (opens arsa.html) -->
-    <section class="spotlight lg-surface" id="spotlight" role="link" tabindex="0">
+    <!-- Spotlight for A.R.S.A Android (liquidglass.dev <lg-panel>) -->
+    <section class="spotlight" id="spotlight" role="link" tabindex="0">
+      <lg-panel class="vault-panel" radius="22" refraction="26">
+        <div class="spotlight-inner">
       <div class="spotlight-left">
         <div class="spotlight-icon">
           <img src="arsa-icon.png" alt="A.R.S.A"
@@ -912,6 +830,8 @@
           href="https://github.com/AryaVLcom/A.R.S.A-Audio-Resonant-Streaming-Architecture-/releases/latest"
           target="_blank" rel="noopener" onclick="event.stopPropagation()">APK</a>
       </div>
+        </div>
+      </lg-panel>
     </section>
 
     <section class="section">
@@ -1122,10 +1042,12 @@
 
         list.forEach(app => {
           const el = document.createElement("article");
-          el.className = "card lg-surface";
+          el.className = "card";
           el.tabIndex = 0;
           el.setAttribute("role", "button");
           el.innerHTML = `
+      <lg-panel class="vault-panel" radius="20" refraction="22">
+        <div class="card-inner">
         <div class="card-top">
           ${renderIcon(app)}
           <div class="card-info">
@@ -1138,7 +1060,8 @@
           <span class="card-plat">${app.platform}</span>
           <span class="card-cta">${app.cta}</span>
         </div>
-      `;
+        </div>
+      </lg-panel>`;
           el.addEventListener("click", () => openItem(app));
           el.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openItem(app); } });
           grid.appendChild(el);
@@ -1239,6 +1162,7 @@
       render();
     })();
   </script>
+  </div>
 </body>
 
 </html>
