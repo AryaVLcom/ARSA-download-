@@ -32,7 +32,8 @@
   --nav-h: 64px;
   transition: --tint .85s var(--ease);
 }
-* { box-sizing: border-box; }
+*, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+:focus { outline: none; }
 html { overflow-x: clip; scroll-behavior: smooth; background: var(--night); }
 body { margin: 0; background: var(--night); color: var(--snow); font: 400 17px/1.6 var(--font); -webkit-font-smoothing: antialiased; overflow-x: clip; }
 [hidden] { display: none !important; }
