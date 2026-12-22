@@ -15,18 +15,18 @@
     href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&family=Roboto:wght@400;500;700&display=swap">
   <style>
     :root {
-      --bg: #131314;
-      --surface: #1e1f20;
-      --surface-hover: #282a2c;
-      --surface-high: #2b2d30;
-      --border: #2f3133;
-      --border-strong: #444746;
-      --text: #e3e3e3;
-      --text-2: #c4c7c5;
-      --text-3: #8e918f;
-      --accent: #01875f;
-      --accent-hover: #059669;
-      --accent-soft: #133529;
+      --bg: #07080d;
+      --surface: rgba(20, 22, 32, 0.42);
+      --surface-hover: rgba(30, 34, 48, 0.52);
+      --surface-high: rgba(255, 255, 255, 0.12);
+      --border: rgba(255, 255, 255, 0.14);
+      --border-strong: rgba(255, 255, 255, 0.28);
+      --text: #f5f7fa;
+      --text-2: rgba(235, 240, 248, 0.80);
+      --text-3: rgba(210, 218, 232, 0.58);
+      --accent: #059669;
+      --accent-hover: #10b981;
+      --accent-soft: rgba(16, 185, 129, 0.24);
       --accent-ink: #a6f2d1;
       --font-head: "Plus Jakarta Sans", "Roboto", system-ui, sans-serif;
       --font-body: "Roboto", system-ui, -apple-system, sans-serif;
@@ -48,7 +48,124 @@
       font: 400 14px/1.5 var(--font-body);
       -webkit-font-smoothing: antialiased;
       min-height: 100vh;
-      padding-bottom: 64px;
+      padding-bottom: 72px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* ---------- High-contrast colorful backdrop so Liquid Glass refraction visibly bends light ---------- */
+    .ambient-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      background:
+        radial-gradient(62% 52% at 14% 12%, rgba(139, 92, 246, 0.56) 0%, rgba(139, 92, 246, 0) 68%),
+        radial-gradient(55% 48% at 86% 18%, rgba(16, 185, 129, 0.50) 0%, rgba(16, 185, 129, 0) 66%),
+        radial-gradient(52% 50% at 72% 78%, rgba(236, 72, 153, 0.44) 0%, rgba(236, 72, 153, 0) 68%),
+        radial-gradient(48% 46% at 18% 82%, rgba(6, 182, 212, 0.46) 0%, rgba(6, 182, 212, 0) 68%),
+        linear-gradient(155deg, #07080f 0%, #0d1020 48%, #070910 100%);
+    }
+
+    .ambient-canvas::before {
+      content: "";
+      position: absolute;
+      inset: -12%;
+      background:
+        repeating-linear-gradient(
+          -28deg,
+          rgba(255, 255, 255, 0) 0px,
+          rgba(255, 255, 255, 0) 52px,
+          rgba(255, 255, 255, 0.055) 52px,
+          rgba(255, 255, 255, 0.055) 55px
+        ),
+        radial-gradient(circle at 46% 36%, rgba(56, 189, 248, 0.34), transparent 34%),
+        radial-gradient(circle at 60% 58%, rgba(168, 85, 247, 0.32), transparent 36%);
+      filter: contrast(1.18);
+    }
+
+    .topbar,
+    main.wrap,
+    .mobile-nav {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* ---------- True Layered Liquid Glass System ----------
+       Layer 0 (::before): optical SVG feDisplacementMap refraction + saturation + inner shadow
+       Layer 1 (::after):  directional top-left specular rim highlight
+       Layer 2 (> *):      crisp foreground text, icons & controls on their own layer
+    */
+    .lg-surface {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      background: transparent !important;
+      border: 0 !important;
+    }
+
+    .lg-surface::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      border-radius: inherit;
+      background: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.14) 0%,
+        rgba(22, 26, 38, 0.44) 38%,
+        rgba(12, 14, 24, 0.56) 100%
+      );
+      -webkit-backdrop-filter: blur(20px) saturate(190%) brightness(1.08);
+      backdrop-filter: url(#liquid-glass-refract) blur(18px) saturate(190%) brightness(1.08);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.36),
+        inset 1px 0 0 rgba(255, 255, 255, 0.22),
+        inset 0 -14px 28px rgba(0, 0, 0, 0.38),
+        0 18px 44px rgba(0, 0, 0, 0.42);
+      transition: background 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .lg-surface::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      border-radius: inherit;
+      padding: 1px;
+      pointer-events: none;
+      background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.72) 0%,
+        rgba(255, 255, 255, 0.26) 18%,
+        rgba(255, 255, 255, 0.04) 48%,
+        rgba(166, 242, 209, 0.16) 80%,
+        rgba(255, 255, 255, 0.30) 100%
+      );
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      mask-composite: exclude;
+    }
+
+    .lg-surface > * {
+      position: relative;
+      z-index: 2;
+    }
+
+    .lg-surface:hover::before {
+      background: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.19) 0%,
+        rgba(30, 35, 52, 0.48) 38%,
+        rgba(15, 18, 30, 0.58) 100%
+      );
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.48),
+        inset 1px 0 0 rgba(255, 255, 255, 0.28),
+        inset 0 -14px 28px rgba(0, 0, 0, 0.32),
+        0 22px 50px rgba(0, 0, 0, 0.50);
     }
 
     a {
@@ -80,13 +197,29 @@
       padding-inline: clamp(16px, 4vw, 32px);
     }
 
-    /* ---------- Header (Play Store clean flat bar) ---------- */
+    /* ---------- Header (Layered Liquid Glass bar) ---------- */
     .topbar {
       position: sticky;
       top: 0;
       z-index: 30;
-      background: var(--bg);
-      border-bottom: 1px solid var(--border);
+      isolation: isolate;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .topbar::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background: linear-gradient(180deg, rgba(16, 18, 28, 0.62) 0%, rgba(10, 12, 20, 0.52) 100%);
+      -webkit-backdrop-filter: blur(22px) saturate(185%);
+      backdrop-filter: url(#liquid-glass-refract) blur(20px) saturate(185%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), inset 0 -1px 0 rgba(0, 0, 0, 0.35);
+    }
+
+    .topbar > * {
+      position: relative;
+      z-index: 2;
     }
 
     .topbar-row {
@@ -226,18 +359,25 @@
     }
 
     .chip {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      height: 32px;
-      padding: 0 14px;
-      border-radius: 8px;
-      border: 1px solid var(--border-strong);
-      background: transparent;
+      height: 34px;
+      padding: 0 15px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.06);
+      -webkit-backdrop-filter: blur(14px) saturate(170%);
+      backdrop-filter: blur(14px) saturate(170%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), inset 0 -4px 10px rgba(0, 0, 0, 0.25);
       color: var(--text-2);
       font-size: 13px;
       font-weight: 500;
       white-space: nowrap;
+      transition: background 0.15s, border-color 0.15s, transform 0.15s;
     }
 
     .chip svg {
@@ -246,35 +386,34 @@
     }
 
     .chip:hover {
-      background: var(--surface);
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(255, 255, 255, 0.32);
       color: var(--text);
     }
 
     .chip.active {
-      background: var(--accent-soft);
-      border-color: transparent;
+      background: rgba(16, 185, 129, 0.26);
+      border-color: rgba(166, 242, 209, 0.45);
       color: var(--accent-ink);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.42), 0 6px 18px rgba(5, 150, 105, 0.28);
     }
 
-    /* ---------- Flagship Spotlight Row (clean Play Store style) ---------- */
+    /* ---------- Flagship Spotlight Row (True Liquid Glass) ---------- */
     .spotlight {
-      margin-top: 18px;
-      padding: 22px 24px;
-      border-radius: 16px;
-      background: var(--surface);
-      border: 1px solid var(--border);
+      margin-top: 20px;
+      padding: 24px 26px;
+      border-radius: 22px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 24px;
       flex-wrap: wrap;
       cursor: pointer;
-      transition: background 0.15s, border-color 0.15s;
+      transition: transform 0.2s ease;
     }
 
     .spotlight:hover {
-      background: var(--surface-hover);
-      border-color: var(--border-strong);
+      transform: translateY(-1px);
     }
 
     .spotlight-left {
@@ -401,17 +540,14 @@
       display: flex;
       flex-direction: column;
       gap: 12px;
-      padding: 16px;
-      border-radius: 14px;
-      background: var(--surface);
-      border: 1px solid var(--border);
+      padding: 18px;
+      border-radius: 20px;
       cursor: pointer;
-      transition: background 0.15s, border-color 0.15s;
+      transition: transform 0.2s ease;
     }
 
     .card:hover {
-      background: var(--surface-hover);
-      border-color: var(--border-strong);
+      transform: translateY(-2px);
     }
 
     .card-top {
@@ -708,6 +844,18 @@
 </head>
 
 <body>
+  <!-- Optical Liquid Glass SVG Refraction Filter (edge-weighted feDisplacementMap) -->
+  <svg width="0" height="0" style="position:fixed;pointer-events:none" aria-hidden="true">
+    <defs>
+      <filter id="liquid-glass-refract" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+        <feImage preserveAspectRatio="none" result="rimMap"
+          href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'><defs><linearGradient id='gx' x1='0' y1='0' x2='1' y2='0'><stop offset='0%' stop-color='rgb(255,128,128)'/><stop offset='14%' stop-color='rgb(142,128,128)'/><stop offset='50%' stop-color='rgb(128,128,128)'/><stop offset='86%' stop-color='rgb(114,128,128)'/><stop offset='100%' stop-color='rgb(0,128,128)'/></linearGradient><linearGradient id='gy' x1='0' y1='0' x2='0' y2='1'><stop offset='0%' stop-color='rgb(128,255,128)'/><stop offset='14%' stop-color='rgb(128,142,128)'/><stop offset='50%' stop-color='rgb(128,128,128)'/><stop offset='86%' stop-color='rgb(128,114,128)'/><stop offset='100%' stop-color='rgb(128,0,128)'/></linearGradient></defs><rect width='200' height='200' fill='url(%23gx)'/><rect width='200' height='200' fill='url(%23gy)' style='mix-blend-mode:overlay'/></svg>" />
+        <feGaussianBlur in="rimMap" stdDeviation="2.5" result="smoothMap" />
+        <feDisplacementMap in="SourceGraphic" in2="smoothMap" scale="16" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </defs>
+  </svg>
+  <div class="ambient-canvas" aria-hidden="true"></div>
 
   <header class="topbar">
     <div class="wrap topbar-row">
@@ -744,7 +892,7 @@
     </div>
 
     <!-- Spotlight for A.R.S.A Android (opens arsa.html) -->
-    <section class="spotlight" id="spotlight" role="link" tabindex="0">
+    <section class="spotlight lg-surface" id="spotlight" role="link" tabindex="0">
       <div class="spotlight-left">
         <div class="spotlight-icon">
           <img src="arsa-icon.png" alt="A.R.S.A"
@@ -974,7 +1122,7 @@
 
         list.forEach(app => {
           const el = document.createElement("article");
-          el.className = "card";
+          el.className = "card lg-surface";
           el.tabIndex = 0;
           el.setAttribute("role", "button");
           el.innerHTML = `
