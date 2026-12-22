@@ -66,13 +66,188 @@
 
     .vault-backdrop-img {
       position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
+      inset: -6%;
+      width: 112%;
+      height: 112%;
       object-fit: cover;
       z-index: 0;
       pointer-events: none;
       user-select: none;
+      will-change: transform;
+      animation: vaultDrift 20s ease-in-out infinite alternate;
+    }
+
+    @keyframes vaultDrift {
+      0%   { transform: translate3d(-1.5%, -1%, 0) scale(1.02) rotate(0deg); }
+      50%  { transform: translate3d(1.5%, 1.2%, 0) scale(1.07) rotate(0.8deg); }
+      100% { transform: translate3d(-1%, 1.8%, 0) scale(1.04) rotate(-0.6deg); }
+    }
+
+    @keyframes fadeSlideDown {
+      from { opacity: 0; transform: translateY(-10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes springCardIn {
+      0%   { opacity: 0; transform: translateY(20px) scale(0.96); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes chipIn {
+      0%   { opacity: 0; transform: translateY(10px) scale(0.92); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes sheenSweep {
+      0%   { transform: translateX(-140%) skewX(-22deg); }
+      100% { transform: translateX(240%) skewX(-22deg); }
+    }
+
+    @keyframes tabBarIn {
+      from { transform: scaleX(0); opacity: 0; }
+      to   { transform: scaleX(1); opacity: 1; }
+    }
+
+    @keyframes modalSheetIn {
+      from { opacity: 0; transform: translateY(22px) scale(0.96); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .topbar {
+      animation: fadeSlideDown 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .filters .chip {
+      animation: chipIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .filters .chip:nth-child(1) { animation-delay: 40ms; }
+    .filters .chip:nth-child(2) { animation-delay: 85ms; }
+    .filters .chip:nth-child(3) { animation-delay: 130ms; }
+    .filters .chip:nth-child(4) { animation-delay: 175ms; }
+    .filters .chip:nth-child(5) { animation-delay: 220ms; }
+
+    .logo {
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s;
+    }
+    .logo:hover {
+      transform: translateY(-1px) scale(1.02);
+    }
+    .logo img {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .logo:hover img {
+      transform: rotate(-6deg) scale(1.08);
+    }
+
+    .tab {
+      transition: color 0.18s ease, transform 0.18s ease;
+    }
+    .tab:active {
+      transform: scale(0.96);
+    }
+    .tab.active::after {
+      transform-origin: center;
+      animation: tabBarIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .search input {
+      transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.25s ease, transform 0.2s ease;
+    }
+    .search input:focus {
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.24), 0 8px 24px rgba(0, 0, 0, 0.32);
+      transform: translateY(-1px);
+    }
+
+    .chip:active {
+      transform: scale(0.94);
+    }
+
+    .spotlight {
+      animation: springCardIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) 90ms both;
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+    .spotlight-icon,
+    .app-icon {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+    }
+    .spotlight:hover .spotlight-icon {
+      transform: scale(1.06) rotate(-2deg);
+      box-shadow: 0 12px 28px rgba(16, 185, 129, 0.25);
+    }
+
+    .card {
+      animation: springCardIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--i, 0) * 65ms + 110ms) both;
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+    .card:hover .app-icon {
+      transform: scale(1.08) rotate(-2deg);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.38);
+    }
+    .card:active,
+    .spotlight:active {
+      transform: scale(0.985) !important;
+    }
+
+    .btn-fill {
+      position: relative;
+      overflow: hidden;
+      transition: background 0.18s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
+    }
+    .btn-fill::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      width: 45%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.32), transparent);
+      transform: translateX(-140%) skewX(-22deg);
+      pointer-events: none;
+    }
+    .btn-fill:hover {
+      transform: translateY(-1.5px) scale(1.02);
+      box-shadow: 0 10px 24px rgba(5, 150, 105, 0.38);
+    }
+    .btn-fill:hover::after {
+      animation: sheenSweep 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .btn-fill:active,
+    .btn-outline:active,
+    .card-cta:active {
+      transform: scale(0.94);
+    }
+
+    .btn-outline,
+    .card-cta {
+      transition: background 0.18s ease, border-color 0.18s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), color 0.18s ease;
+    }
+    .btn-outline:hover {
+      transform: translateY(-1.5px);
+    }
+    .card:hover .card-cta {
+      transform: translateX(2px);
+    }
+
+    .section-head {
+      animation: fadeSlideDown 0.5s cubic-bezier(0.22, 1, 0.36, 1) 140ms both;
+    }
+
+    .sheet {
+      animation: modalSheetIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    footer {
+      animation: fadeSlideDown 0.6s cubic-bezier(0.22, 1, 0.36, 1) 260ms both;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
     }
 
     .topbar,
@@ -1040,9 +1215,10 @@
         empty.hidden = list.length > 0;
         grid.innerHTML = "";
 
-        list.forEach(app => {
+        list.forEach((app, idx) => {
           const el = document.createElement("article");
           el.className = "card";
+          el.style.setProperty("--i", idx);
           el.tabIndex = 0;
           el.setAttribute("role", "button");
           el.innerHTML = `
@@ -1064,9 +1240,24 @@
       </lg-panel>`;
           el.addEventListener("click", () => openItem(app));
           el.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openItem(app); } });
+          attachTilt(el, 5);
           grid.appendChild(el);
         });
       }
+
+      function attachTilt(el, maxDeg) {
+        if (!window.matchMedia("(hover: hover)").matches) return;
+        el.addEventListener("pointermove", e => {
+          const r = el.getBoundingClientRect();
+          const px = (e.clientX - r.left) / r.width - 0.5;
+          const py = (e.clientY - r.top) / r.height - 0.5;
+          el.style.transform = `perspective(900px) rotateX(${(-py * maxDeg).toFixed(2)}deg) rotateY(${(px * maxDeg).toFixed(2)}deg) translateY(-3px)`;
+        });
+        el.addEventListener("pointerleave", () => {
+          el.style.transform = "";
+        });
+      }
+      attachTilt(spotlight, 3.5);
 
       document.querySelectorAll("[data-tab]").forEach(btn => {
         btn.addEventListener("click", () => {
