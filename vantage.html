@@ -326,13 +326,19 @@ footer .about p { color: var(--muted); font-size: 14px; max-width: 46ch; margin-
 @media (max-width: 600px) {
   .also { grid-template-columns: 1fr; }
 }
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root) { animation: vtOut 0.24s cubic-bezier(0.4, 0, 0.2, 1) both; }
+  ::view-transition-new(root) { animation: vtIn 0.34s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  @keyframes vtOut { from { opacity: 1; transform: scale(1) translateY(0); } to { opacity: 0; transform: scale(0.985) translateY(-8px); } }
+  @keyframes vtIn  { from { opacity: 0; transform: scale(1.012) translateY(14px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+  body.page-leave { opacity: 0; transform: scale(0.985) translateY(-6px); transition: opacity 0.2s ease, transform 0.2s ease; }
 </style>
 </head>
 <body>
 
 <header class="nav" id="nav">
   <div class="wrap">
-    <a class="btn btn-line btn-small" href="/" style="padding:0 13px;gap:6px">&larr; ARYA VAULT</a>
+    <a class="btn btn-line btn-small" href="index.html" style="padding:0 13px;gap:6px">&larr; ARYA VAULT</a>
     <a class="brand" href="#top"><img src="vantage-icon.png" alt="Vantage" width="30" height="30"><span>Vantage</span></a>
     <nav aria-label="Sections">
       <a href="#features">Features</a>
@@ -555,7 +561,7 @@ footer .about p { color: var(--muted); font-size: 14px; max-width: 46ch; margin-
         <p>Native media playback by Arya VL.</p>
         <div class="ctas">
           <a data-vantage-exe class="btn btn-tint" href="https://github.com/AryaVLcom/ARSA-download-/releases/download/vantage-windows-latest/Vantage-Setup-1.0.1-Santex.exe" target="_blank" rel="noopener">Download for Windows</a>
-          <a class="btn btn-line" href="/">Back to ARYA VAULT</a>
+          <a class="btn btn-line" href="index.html">Back to ARYA VAULT</a>
         </div>
       </div>
     </div>
@@ -568,7 +574,7 @@ footer .about p { color: var(--muted); font-size: 14px; max-width: 46ch; margin-
       <a class="brand" href="#top"><img src="vantage-icon.png" alt="Vantage" width="30" height="30">Vantage</a>
       <p>By Arya VL. Part of the ARYA VAULT suite.</p>
     </div>
-    <div><h4>Store</h4><ul><li><a href="/">ARYA VAULT</a></li><li><a href="/arsa">A.R.S.A Android</a></li><li><a href="/arsa-desktop">ARSA Desktop</a></li><li><a href="https://web.arsa.aryavl.com" target="_blank" rel="noopener">ARSA Web</a></li></ul></div>
+    <div><h4>Store</h4><ul><li><a href="index.html">ARYA VAULT</a></li><li><a href="arsa.html">A.R.S.A Android</a></li><li><a href="arsa-desktop.html">ARSA Desktop</a></li><li><a href="https://web.arsa.aryavl.com" target="_blank" rel="noopener">ARSA Web</a></li></ul></div>
     <div><h4>Vantage</h4><ul><li><a href="#features">Features</a></li><li><a href="#android">Android (Soon)</a></li><li><a href="#releases">Releases</a></li><li><a href="#install">Install guide</a></li></ul></div>
     <div><h4>Links</h4><ul><li><a href="https://aryavl.com" target="_blank" rel="noopener">aryavl.com</a></li><li><a href="https://discord.gg/MrAsmy6AkN" target="_blank" rel="noopener">Discord</a></li><li><a href="https://github.com/AryaVLcom/ARSA-download-/releases/tag/vantage-windows-latest" target="_blank" rel="noopener">Release files</a></li></ul></div>
   </div>
@@ -750,6 +756,17 @@ footer .about p { color: var(--muted); font-size: 14px; max-width: 46ch; margin-
   }
   requestAnimationFrame(tick);
 })();
+window.addEventListener("pageshow", () => document.body.classList.remove("page-leave"));
+document.addEventListener("click", e => {
+  const a = e.target.closest("a[href]");
+  if (!a || a.target === "_blank" || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  const href = a.getAttribute("href");
+  if (!href || href.startsWith("#") || href.startsWith("http")) return;
+  if (CSS.supports && CSS.supports("view-transition-name: root")) return;
+  e.preventDefault();
+  document.body.classList.add("page-leave");
+  setTimeout(() => { window.location.href = href; }, 190);
+});
 </script>
 </body>
 </html>

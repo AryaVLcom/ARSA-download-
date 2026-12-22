@@ -936,6 +936,131 @@
       }
     }
 
+    @view-transition {
+      navigation: auto;
+    }
+
+    ::view-transition-old(root) {
+      animation: pageOut 0.24s cubic-bezier(0.4, 0, 0.2, 1) both;
+    }
+
+    ::view-transition-new(root) {
+      animation: pageIn 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes pageOut {
+      from { opacity: 1; transform: scale(1) translateY(0); }
+      to   { opacity: 0; transform: scale(0.985) translateY(-8px); }
+    }
+
+    @keyframes pageIn {
+      from { opacity: 0; transform: scale(1.012) translateY(14px); }
+      to   { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    body.page-leave {
+      opacity: 0;
+      transform: scale(0.985) translateY(-6px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    /* ---------- Mobile Performance & Layout Optimization ---------- */
+    @media (max-width: 720px) {
+      body {
+        padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+      }
+
+      .vault-backdrop-img {
+        animation-duration: 28s;
+      }
+
+      .topbar-row {
+        height: 58px;
+        gap: 12px;
+      }
+
+      .search {
+        max-width: none;
+      }
+
+      .filters {
+        padding: 14px 0 4px;
+        gap: 7px;
+      }
+
+      .chip {
+        height: 36px;
+        padding: 0 14px;
+        font-size: 13px;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      lg-panel.vault-panel .spotlight-inner {
+        padding: 18px 16px;
+        gap: 16px;
+      }
+
+      .spotlight-left {
+        gap: 14px;
+        flex: 1 1 100%;
+      }
+
+      .spotlight-icon {
+        width: 60px;
+        height: 60px;
+        border-radius: 14px;
+      }
+
+      .spotlight-copy h1 {
+        font-size: 19px;
+      }
+
+      .spotlight-desc {
+        font-size: 13px;
+      }
+
+      .spotlight-actions {
+        width: 100%;
+      }
+
+      .spotlight-actions .btn-fill {
+        flex: 1;
+        height: 42px;
+      }
+
+      .spotlight-actions .btn-outline {
+        height: 42px;
+        padding: 0 18px;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      lg-panel.vault-panel .card-inner {
+        padding: 15px;
+      }
+
+      .mobile-nav {
+        background: rgba(14, 16, 26, 0.72) !important;
+        -webkit-backdrop-filter: blur(22px) saturate(185%);
+        backdrop-filter: blur(22px) saturate(185%);
+        border-top: 1px solid rgba(255, 255, 255, 0.14) !important;
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+        box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.45);
+      }
+
+      .mobile-nav button {
+        transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), color 0.18s ease;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      .mobile-nav button:active {
+        transform: scale(0.88);
+      }
+    }
+
     @media (max-width: 480px) {
       .grid {
         grid-template-columns: 1fr;
@@ -1178,7 +1303,7 @@
       function openItem(app) {
         if (app.href) {
           if (app.external) window.open(app.href, "_blank", "noopener");
-          else window.location.href = app.href;
+          else navigateWithTransition(app.href);
           return;
         }
         document.getElementById("s-icon").outerHTML = renderIcon(app).replace('class="app-icon"', 'id="s-icon" class="app-icon"');
@@ -1351,6 +1476,24 @@
         });
 
       render();
+      function navigateWithTransition(url) {
+        if (CSS.supports && CSS.supports("view-transition-name: root")) {
+          window.location.href = url;
+          return;
+        }
+        document.body.classList.add("page-leave");
+        setTimeout(() => { window.location.href = url; }, 190);
+      }
+      window.addEventListener("pageshow", () => document.body.classList.remove("page-leave"));
+      document.addEventListener("click", e => {
+        const a = e.target.closest("a[href]");
+        if (!a || a.target === "_blank" || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        const href = a.getAttribute("href");
+        if (!href || href.startsWith("#") || href.startsWith("http")) return;
+        if (CSS.supports && CSS.supports("view-transition-name: root")) return;
+        e.preventDefault();
+        navigateWithTransition(href);
+      });
     })();
   </script>
   </div>
