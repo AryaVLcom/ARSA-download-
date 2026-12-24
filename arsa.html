@@ -2344,12 +2344,48 @@
         padding-block: calc(var(--nav-h) + 60px) 80px;
       }
     }
-    @view-transition { navigation: auto; }
-    ::view-transition-old(root) { animation: vtOut 0.24s cubic-bezier(0.4, 0, 0.2, 1) both; }
-    ::view-transition-new(root) { animation: vtIn 0.34s cubic-bezier(0.22, 1, 0.36, 1) both; }
-    @keyframes vtOut { from { opacity: 1; transform: scale(1) translateY(0); } to { opacity: 0; transform: scale(0.985) translateY(-8px); } }
-    @keyframes vtIn  { from { opacity: 0; transform: scale(1.012) translateY(14px); } to { opacity: 1; transform: scale(1) translateY(0); } }
-    body.page-leave { opacity: 0; transform: scale(0.985) translateY(-6px); transition: opacity 0.2s ease, transform 0.2s ease; }
+
+    @view-transition {
+      navigation: auto;
+    }
+
+    ::view-transition-old(root) {
+      animation: vtOut 0.24s cubic-bezier(0.4, 0, 0.2, 1) both;
+    }
+
+    ::view-transition-new(root) {
+      animation: vtIn 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes vtOut {
+      from {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+
+      to {
+        opacity: 0;
+        transform: scale(0.985) translateY(-8px);
+      }
+    }
+
+    @keyframes vtIn {
+      from {
+        opacity: 0;
+        transform: scale(1.012) translateY(14px);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    body.page-leave {
+      opacity: 0;
+      transform: scale(0.985) translateY(-6px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
   </style>
 </head>
 
@@ -2416,8 +2452,7 @@
       <a class="btn btn-line btn-small" href="index.html" aria-label="Back to ARYA VAULT"
         style="padding:0 13px;gap:6px">&larr; ARYA VAULT</a>
       <a class="brand" href="#top" aria-label="A.R.S.A home">
-        <img src="/arsa-icon.png" alt=""
-          width="30" height="30" decoding="async"><span>A.R.S.A</span>
+        <img src="/arsa-icon.png" alt="" width="30" height="30" decoding="async"><span>A.R.S.A</span>
       </a>
       <nav aria-label="Sections">
         <a href="#live">Features</a>
@@ -2914,9 +2949,8 @@
   <footer class="t-night">
     <div class="wrap">
       <div class="about">
-        <a class="brand" href="#top"><img
-            src="/arsa-icon.png" alt=""
-            width="30" height="30" decoding="async">A.R.S.A</a>
+        <a class="brand" href="#top"><img src="/arsa-icon.png" alt="" width="30" height="30"
+            decoding="async">A.R.S.A</a>
         <p>By Arya VL. A.R.S.A is not affiliated with or endorsed by YouTube, Google, Spotify or any artist or label
           shown. Covers are shown to illustrate the app.</p>
       </div>
@@ -3513,6 +3547,7 @@
       setTimeout(() => { window.location.href = href; }, 190);
     });
   </script>
+<script src="lib/install-notify.js" defer></script>
 </body>
 
 </html>
