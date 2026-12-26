@@ -191,9 +191,9 @@
       <h2>3. Optional Online Features &amp; Third-Party Services</h2>
       <p>A.R.S.A connects to external services only to provide the music and social features you choose to use:</p>
       <ul>
-        <li><strong>Music Library &amp; Account Sign-In:</strong> If you choose to connect an optional account (such as YouTube Music, Spotify, Last.fm, ListenBrainz, or Discord), your authentication tokens are stored locally on your device and transmitted solely to those respective services for personal library management, metadata and playback syncing, authorized playback integration, or Discord Rich Presence.</li>
+        <li><strong>Music Library &amp; Account Sign-In:</strong> If you choose to connect an optional account (such as YouTube Music, Spotify, Last.fm, ListenBrainz, or Discord), your authentication tokens are stored locally on your device and transmitted solely to those respective services for personal library management, metadata and playback syncing, or Discord Rich Presence.</li>
         <li><strong>Lyrics &amp; Artwork:</strong> Track titles and artist names may be sent to lyrics and artwork providers (such as LRCLIB) to retrieve synchronized lyrics and album covers.</li>
-        <li><strong>ARSA Connect, Listen Together &amp; Optional Profiles (<code>lt.aryavl.com</code>):</strong> All communication with <code>lt.aryavl.com</code> is encrypted in transit (HTTPS/WSS). When you actively join a Listen Together room or enable ARSA Connect (Mobile &harr; PC handoff), ephemeral playback state (track ID, playback position, play/pause state) and optional party chat messages are relayed in real time in memory only while the session is active and are not permanently stored. Account auto-discovery uses a locally computed SHA-256 hash of your account identifier (a pseudonymous matching token, kept only for active session discovery) rather than storing your raw email address. If you explicitly opt in to publish an ARSA Public Profile (<code>lt.aryavl.com/@handle</code>), your chosen handle, bio card, and optional "Now Listening" track are stored on <code>lt.aryavl.com</code> until you remove them. Standard server/proxy access logs (such as IP address and request timestamp) may be retained temporarily for security and abuse prevention and are rotated automatically. To request deletion of any profile or server-side data, email <a href="mailto:arsa@aryavl.com">arsa@aryavl.com</a>.</li>
+        <li><strong>ARSA Connect, Listen Together &amp; Optional Profiles (<code>lt.aryavl.com</code>):</strong> All communication with <code>lt.aryavl.com</code> is encrypted in transit (HTTPS/WSS). When you actively join a Listen Together room or enable ARSA Connect (Mobile &harr; PC handoff), ephemeral playback state (track ID, playback position, play/pause state) and optional party chat messages are relayed in real time in memory only while the session is active and are not permanently stored. Account auto-discovery uses a locally computed SHA-256 hash of your account identifier (a pseudonymous matching token, kept only while the session is active) rather than storing your raw email address. If you explicitly opt in to publish an ARSA Public Profile (<code>lt.aryavl.com/@handle</code>), your chosen handle, bio card, and optional "Now Listening" track are stored on <code>lt.aryavl.com</code> until you delete them. Standard server/proxy access logs (such as IP address and request timestamp) are kept for up to 30 days for security and abuse prevention, then automatically deleted.</li>
         <li><strong>App Updates:</strong> In-app update checks via GitHub Releases apply <strong>only to standalone direct-download builds</strong> (Windows Desktop and non-Play Store Android APKs). Builds installed from Google Play receive updates exclusively through the Google Play Store and do not check GitHub Releases for app updates.</li>
       </ul>
     </section>
@@ -201,28 +201,29 @@
     <section>
       <h2>4. Device Permissions Explained</h2>
       <ul>
-        <li><strong>Internet &amp; Network State:</strong> Required for authorized online playback integration, fetching lyrics and album artwork, Listen Together, and ARSA Connect.</li>
+        <li><strong>Internet &amp; Network State:</strong> Required for online playback, fetching lyrics and album artwork, Listen Together, and ARSA Connect.</li>
         <li><strong>Local Audio / Media Access:</strong> Used only when you browse or play local audio files stored on your device.</li>
         <li><strong>NFC (ARSA Touch):</strong> Used strictly for physical-contact (1–4 cm) song handoff between two unlocked devices via Android Host Card Emulation (HCE) and ReaderMode. ARSA Touch never transmits while your screen is locked and never uses NFC for background tracking.</li>
         <li><strong>Bluetooth:</strong> Used for audio device routing and optional Offline Bluetooth Party sessions.</li>
-        <li><strong>Microphone (Optional):</strong> Used only when you explicitly trigger the in-app music recognition feature. A short audio sample (up to 10 seconds) is processed in memory on your device to generate a compact acoustic fingerprint; the raw audio recording is discarded immediately and never uploaded or stored. Only the non-reversible acoustic fingerprint is sent over HTTPS to the Shazam recognition API to identify the song. Audio is never recorded in the background.</li>
+        <li><strong>Microphone (Optional):</strong> Used only when you explicitly trigger the in-app music recognition feature. A short audio sample (up to 10 seconds) is processed in memory on your device to generate a compact acoustic fingerprint; the raw audio recording is discarded immediately and never uploaded or stored. Only the non-reversible acoustic fingerprint is sent over HTTPS to a third-party audio recognition endpoint (Shazam) to identify the song. Audio is never recorded in the background.</li>
         <li><strong>Notifications &amp; Foreground Service:</strong> Used to display media playback controls and maintain uninterrupted background audio playback.</li>
       </ul>
       <p style="margin-top: 12px; font-size: 13.5px;"><strong>Standalone / Direct-Download Builds Only:</strong> Non-Play Store Android APKs distributed directly via GitHub Releases may optionally request <em>Install Unknown Apps</em> (<code>REQUEST_INSTALL_PACKAGES</code>) solely if you choose to install an official in-app update. Google Play builds do <strong>not</strong> include or request this permission.</p>
     </section>
 
-    <section>
-      <h2>5. Data Sharing, Retention &amp; Deletion</h2>
+    <section id="delete-account">
+      <h2>5. Data Sharing, Retention &amp; Account Deletion</h2>
       <p>We do not sell, rent, or trade user data to advertisers or data brokers. Because your listening history, playlists, and settings are stored locally on your device, you have full control over them at all times:</p>
       <ul>
-        <li>You can sign out of any connected third-party account at any time inside <strong>Settings &rarr; Account</strong>.</li>
-        <li>You can erase all local app data at any time via Android's <strong>Settings &rarr; Apps &rarr; A.R.S.A &rarr; Clear Storage</strong> or by uninstalling the app.</li>
+        <li><strong>Disconnect third-party accounts:</strong> Sign out at any time inside <strong>Settings &rarr; Account</strong>.</li>
+        <li><strong>Delete local app data:</strong> Clear all local data via Android's <strong>Settings &rarr; Apps &rarr; A.R.S.A &rarr; Clear Storage</strong> or by uninstalling the app.</li>
+        <li><strong>Delete an ARSA Public Profile (<code>lt.aryavl.com/@handle</code>):</strong> You can delete your public profile from inside the app (<strong>Settings &rarr; ARSA Profile &amp; Blend</strong>) or request external web deletion by emailing <a href="mailto:arsa@aryavl.com?subject=Delete%20ARSA%20Profile">arsa@aryavl.com</a> with your <code>@handle</code>. Upon deletion, your handle, bio card, and Now Listening status are permanently removed from <code>lt.aryavl.com</code> within 7 days.</li>
       </ul>
     </section>
 
     <section>
       <h2>6. Children's Privacy</h2>
-      <p>A.R.S.A is not directed at children under 13 (or under the applicable age of digital consent in your jurisdiction, such as 18 under India's Digital Personal Data Protection Act) without verifiable parental consent. We do not knowingly collect personal information from children. If you are a parent or guardian and believe a child has submitted personal data through an optional online feature (such as a public profile or relay session), please email <a href="mailto:arsa@aryavl.com">arsa@aryavl.com</a> so we can delete it promptly.</p>
+      <p>A.R.S.A is not directed at children under 18. If you believe a child has submitted personal data, email <a href="mailto:arsa@aryavl.com">arsa@aryavl.com</a> and we will delete it.</p>
     </section>
 
     <section>
